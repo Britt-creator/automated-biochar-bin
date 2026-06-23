@@ -1,0 +1,437 @@
+[
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "main_controller",
+    "current": "500mA",
+    "voltage": "3.3V"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "drum_motor_driver",
+    "current": "5A",
+    "voltage": "24V"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "ui_display",
+    "current": "1A",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "vacuum_pump",
+    "current": "2A",
+    "voltage": "12V"
+  },
+  {
+    "type": "data",
+    "label": "Motor Speed",
+    "source": "main_controller",
+    "target": "drum_motor_driver",
+    "protocol": "pwm",
+    "sourcePin": "GPIO2",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "power",
+    "label": "3-Phase Drive",
+    "source": "drum_motor_driver",
+    "target": "drum_motor",
+    "current": "5A",
+    "voltage": "24V"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "oxygen_sensor",
+    "protocol": "uart",
+    "sourcePin": "TX",
+    "targetPin": "RX"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "ui_display",
+    "protocol": "uart",
+    "sourcePin": "RX",
+    "targetPin": "TX"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "load_cell_input",
+    "protocol": "gpio",
+    "sourcePin": "ADC1",
+    "targetPin": "DT"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "gas_sensor_co",
+    "protocol": "analog",
+    "sourcePin": "ADC1",
+    "targetPin": "AO"
+  },
+  {
+    "type": "power",
+    "label": "Solenoid Trigger",
+    "source": "main_controller",
+    "target": "lid_lock_solenoid",
+    "current": "1A",
+    "voltage": "12V"
+  },
+  {
+    "type": "power",
+    "label": "Induction Coil Loop",
+    "source": "induction_heater_module",
+    "target": "induction_heater_module",
+    "current": "20A",
+    "voltage": "48V"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "shielded_stp_cable",
+    "voltage": "3.3V",
+    "sourcePin": "I2C_SCL",
+    "targetPin": "S_POS"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "shielded_stp_cable",
+    "voltage": "3.3V",
+    "sourcePin": "I2C_SDA",
+    "targetPin": "S_NEG"
+  },
+  {
+    "type": "data",
+    "source": "shielded_stp_cable",
+    "target": "thermocouple_chamber",
+    "sourcePin": "S_POS",
+    "targetPin": "SCK"
+  },
+  {
+    "type": "data",
+    "source": "shielded_stp_cable",
+    "target": "thermocouple_chamber",
+    "sourcePin": "S_NEG",
+    "targetPin": "SO"
+  },
+  {
+    "type": "power",
+    "source": "shielded_stp_cable",
+    "target": "main_controller",
+    "sourcePin": "SHIELD",
+    "targetPin": "GND"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "audio_amplifier",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "dosing_relay",
+    "voltage": "5V"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "audio_amplifier",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO3",
+    "targetPin": "L_IN"
+  },
+  {
+    "type": "power",
+    "source": "audio_amplifier",
+    "target": "sonic_transducer",
+    "sourcePin": "L+",
+    "targetPin": "L+"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "dosing_relay",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO4",
+    "targetPin": "IN"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "dosing_relay",
+    "voltage": "12V",
+    "sourcePin": "+V",
+    "targetPin": "COM"
+  },
+  {
+    "type": "power",
+    "source": "dosing_relay",
+    "target": "elixir_dosing_pump",
+    "voltage": "12V",
+    "sourcePin": "NO",
+    "targetPin": "V+"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "ph_sensor_juice",
+    "voltage": "3.3V",
+    "sourcePin": "ADC2",
+    "targetPin": "AOUT"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "relay_pre_sat",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO5",
+    "targetPin": "IN"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "relay_quench",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO6",
+    "targetPin": "IN"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_pre_sat",
+    "voltage": "12V",
+    "sourcePin": "+V",
+    "targetPin": "COM"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_quench",
+    "voltage": "12V",
+    "sourcePin": "+V",
+    "targetPin": "COM"
+  },
+  {
+    "type": "power",
+    "source": "relay_pre_sat",
+    "target": "pre_saturation_pump",
+    "voltage": "12V",
+    "sourcePin": "NO",
+    "targetPin": "V+"
+  },
+  {
+    "type": "power",
+    "source": "relay_quench",
+    "target": "quenching_pump",
+    "voltage": "12V",
+    "sourcePin": "NO",
+    "targetPin": "V+"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_pre_sat",
+    "voltage": "5V",
+    "sourcePin": "+V",
+    "targetPin": "VCC"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_quench",
+    "voltage": "5V",
+    "sourcePin": "+V",
+    "targetPin": "VCC"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "relay_phosphorus",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO7",
+    "targetPin": "IN"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_phosphorus",
+    "voltage": "5V",
+    "sourcePin": "+V",
+    "targetPin": "VCC"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_phosphorus",
+    "voltage": "12V",
+    "sourcePin": "+V",
+    "targetPin": "COM"
+  },
+  {
+    "type": "power",
+    "source": "relay_phosphorus",
+    "target": "phosphorus_pump",
+    "voltage": "12V",
+    "sourcePin": "NO",
+    "targetPin": "V+"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "phosphorus_pump",
+    "voltage": "GND",
+    "sourcePin": "-V",
+    "targetPin": "V-"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "ssr_ultrasonic",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO8",
+    "targetPin": "IN+"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "ssr_ultrasonic",
+    "voltage": "110VAC",
+    "sourcePin": "AC_L",
+    "targetPin": "L1"
+  },
+  {
+    "type": "power",
+    "source": "ssr_ultrasonic",
+    "target": "ultrasonic_synthesizer",
+    "voltage": "110VAC",
+    "sourcePin": "T1",
+    "targetPin": "L"
+  },
+  {
+    "type": "data",
+    "source": "main_controller",
+    "target": "relay_catalyst",
+    "voltage": "3.3V",
+    "sourcePin": "GPIO9",
+    "targetPin": "IN"
+  },
+  {
+    "type": "power",
+    "source": "power_supply_main",
+    "target": "relay_catalyst",
+    "voltage": "12V",
+    "sourcePin": "+V",
+    "targetPin": "COM"
+  },
+  {
+    "type": "power",
+    "source": "relay_catalyst",
+    "target": "magnesium_catalyst_pump",
+    "voltage": "12V",
+    "sourcePin": "NO",
+    "targetPin": "V+"
+  },
+  {
+    "source": "power_supply_main",
+    "target": "induction_heater_module_2",
+    "type": "power",
+    "voltage": "48VExtraPinsUsedOnExistingNodes_1_Current_30A_Peak_60A_Total_100A_Continuous_Rating_Required_Across_Bus_Bar_Not_Included_In_Basic_List"
+  },
+  {
+    "source": "main_controller",
+    "target": "induction_heater_module_2",
+    "type": "data",
+    "sourcePin": "GPIO10",
+    "targetPin": "PWM",
+    "voltage": "3.3V"
+  },
+  {
+    "source": "power_supply_main",
+    "target": "induction_heater_module_2",
+    "type": "power",
+    "sourcePin": "+V",
+    "targetPin": "V+",
+    "voltage": "48V"
+  },
+  {
+    "source": "power_supply_main",
+    "target": "induction_heater_module_2",
+    "type": "power",
+    "sourcePin": "-V",
+    "targetPin": "V-",
+    "voltage": "GND"
+  },
+  {
+    "source": "induction_power_supply",
+    "target": "high_current_bus_bar",
+    "type": "power",
+    "sourcePin": "V-",
+    "targetPin": "NEG_STUD",
+    "voltage": "GND"
+  },
+  {
+    "source": "induction_power_supply",
+    "target": "high_current_bus_bar",
+    "type": "power",
+    "sourcePin": "V+",
+    "targetPin": "POS_STUD",
+    "voltage": "48V"
+  },
+  {
+    "source": "high_current_bus_bar",
+    "target": "induction_heater_module",
+    "type": "power",
+    "sourcePin": "NEG_STUD",
+    "targetPin": "V-",
+    "voltage": "GND"
+  },
+  {
+    "source": "high_current_bus_bar",
+    "target": "induction_heater_module",
+    "type": "power",
+    "sourcePin": "POS_STUD",
+    "targetPin": "V+",
+    "voltage": "48V"
+  },
+  {
+    "source": "main_controller",
+    "target": "logic_shifter_induction",
+    "type": "power",
+    "sourcePin": "3V3",
+    "targetPin": "LV",
+    "voltage": "3.3V"
+  },
+  {
+    "source": "power_supply_main",
+    "target": "logic_shifter_induction",
+    "type": "power",
+    "sourcePin": "+V",
+    "targetPin": "HV",
+    "voltage": "5V"
+  },
+  {
+    "source": "main_controller",
+    "target": "logic_shifter_induction",
+    "type": "data",
+    "sourcePin": "GPIO1",
+    "targetPin": "LV1",
+    "voltage": "3.3V"
+  },
+  {
+    "source": "logic_shifter_induction",
+    "target": "induction_heater_module",
+    "type": "data",
+    "sourcePin": "HV1",
+    "targetPin": "IN",
+    "voltage": "5V"
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "label": "Threaded heat-set inserts",
+    "source": "thermocouple_chamber_mount",
+    "target": "thermal_insulation_layer"
+  },
+  {
+    "label": "mount",
+    "source": "controller_mount",
+    "target": "main_controller"
+  },
+  {
+    "label": "mount",
+    "source": "ui_bezel",
+    "target": "ui_display"
+  },
+  {
+    "label": "mount",
+    "source": "motor_mount_drum",
+    "target": "drum_motor"
+  },
+  {
+    "label": "mount",
+    "source": "induction_coil_stator",
+    "target": "induction_heater_module"
+  },
+  {
+    "label": "mount",
+    "source": "solenoid_latch_mount",
+    "target": "lid_lock_solenoid"
+  },
+  {
+    "label": "mount",
+    "source": "drum_motor_driver_mount",
+    "target": "drum_motor_driver"
+  },
+  {
+    "label": "mount",
+    "source": "thermocouple_chamber_mount",
+    "target": "thermocouple_chamber"
+  },
+  {
+    "label": "mount",
+    "source": "oxygen_sensor_mount",
+    "target": "oxygen_sensor"
+  },
+  {
+    "label": "mount",
+    "source": "vacuum_pump_mount",
+    "target": "vacuum_pump"
+  },
+  {
+    "label": "mount",
+    "source": "load_cell_input_mount",
+    "target": "load_cell_input"
+  },
+  {
+    "label": "mount",
+    "source": "gas_sensor_co_mount",
+    "target": "gas_sensor_co"
+  },
+  {
+    "label": "Epoxy adhesive",
+    "source": "sonic_transducer",
+    "target": "fermentation_vessel"
+  },
+  {
+    "label": "Rubber bung insertion",
+    "source": "ph_sensor_juice",
+    "target": "fermentation_vessel"
+  },
+  {
+    "label": "1/4 inch PTFE tubing",
+    "source": "nano_filter_module",
+    "target": "phosphorus_reservoir"
+  },
+  {
+    "label": "DIN rail clip",
+    "source": "ssr_ultrasonic",
+    "target": "controller_mount"
+  },
+  {
+    "source": "induction_heater_module_2",
+    "target": "induction_coil_stator_2",
+    "label": "mount"
+  },
+  {
+    "source": "induction_power_supply",
+    "target": "t_nuts_2020",
+    "label": "M5 Bolts"
+  },
+  {
+    "source": "high_current_bus_bar",
+    "target": "controller_mount",
+    "label": "M4 Screw"
+  }
+]

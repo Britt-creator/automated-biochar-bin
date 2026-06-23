@@ -1,0 +1,2107 @@
+{
+  "plan": "- Control system using an industrial MCU (ESP32 or STM32) with a sensor suite for temperature (K-type thermocouples), oxygen levels, CO/VOC detection, and load cells for weight monitoring.\n- High-power electronics including a 1-3kW induction heating controller, high-current MOSFETs, a 24V BLDC motor driver for drum rotation, and an auger motor for biochar discharge.\n- Mechanical structure comprising a double-walled 316L stainless steel susceptor drum, ceramic fiber insulation, high-temperature heat-resistant bearings, and a vacuum-rated chamber seal with silicone gaskets.\n- Gas management hardware including a motorized nitrogen/CO2 purge valve, a cyclone separator, a catalytic oxidizer heater, and a filtered exhaust housing (activated carbon and HEPA).\n- Structural frame built from aluminum extrusions or powder-coated steel panels with a primary lid assembly featuring a soft-close mechanism and safety interlock solenoid.\n- Custom 3D-printed parts (high-temp resin or nylon) for the UI display bezel, sensor mounts, motor brackets, and the control PCB enclosure.",
+  "nodes": [
+    {
+      "id": "main_controller",
+      "name": "Main System Controller",
+      "pins": [
+        "3V3",
+        "GND",
+        "GPIO1",
+        "GPIO2",
+        "I2C_SDA",
+        "I2C_SCL",
+        "TX",
+        "RX",
+        "ADC1",
+        "GPIO3",
+        "GPIO4",
+        "ADC2",
+        "GPIO5",
+        "GPIO6",
+        "GPIO7",
+        "GPIO8",
+        "GPIO9",
+        "GPIO10"
+      ],
+      "type": "mcu",
+      "partId": "3afa5bce-7718-4e81-a9ef-39358732c5b5",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=ESP32-S3-DevKitC-1&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/5364-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "3V3,5V,GND,UART0_RX,UART0_TX,I2C_SDA,I2C_SCL,GPIO1,GPIO2,GPIO3,GPIO4,GPIO5,GPIO6,GPIO7,GPIO8,GPIO9,GPIO10,GPIO11,GPIO12,GPIO13,GPIO14,GPIO15,GPIO16,GPIO17,GPIO18,GPIO19,GPIO20,GPIO21,GPIO26,GPIO33,GPIO34,GPIO35,GPIO36,GPIO37,GPIO38,GPIO39,GPIO40,GPIO41,GPIO42,GPIO43,GPIO44,GPIO45,GPIO46"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B09MHP42LY?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$15",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005010373962338.html?pdp_npi=6%40dis%21USD%2114.66%217.33%21%21%2199.11%2149.55%21%402141149b17793326096504779e0fcd%2112000052183962985%21affd%21%21%21%211%210%21",
+            "price": "$7.33",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/5364",
+            "price": "$19.95",
+            "vendor": "Adafruit"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0FDG3WJDX?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$17",
+            "vendor": "Amazon"
+          }
+        ],
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/5364",
+            "title": "Product Page (Adafruit)"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B09MHP42LY?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "48x28x13mm",
+      "description": "ESP32-S3 Development Board for primary robot control and sensor data processing.",
+      "productName": "ESP32-S3-DevKitC-1",
+      "purchaseUrl": "https://www.digikey.com/en/products/result?keywords=ESP32-S3-DevKitC-1",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRywSGe9S9uiq6Wo80h5kTMUZXv7MBrAWPYHpr8wG7khLyUBU0A7FKOvFCqo3enAECwkHZqAbPjOsf2vpyGBa1Aqz1UHZU0OScdiq8IdGUK76DjdO6jp44AY0ka8w2dnjAmsvRqtNinC0IZR8wD765Uybb6M3dqy1bzcQezV1MOeV2ceQwXyS8zoV3g20vaLp8F3rU1EGsg4NW71mxqdviPGsf0Xxcfa8d4LXOSOfXNAwZBIHr0qRVUY0YpPxYO66B3SKcOXqqryvFnQibN300RrnJzkXwb3ygeN06BsF2zMXhVxZtXliHWG0XDNQ25WpTVusyHkXEqWoT9fxOYVBsFUW7Ea4vAJCnWffvyVyLanPgoQKJdOXgB6fEG9dnvxAVyLaLaz3OTzP1vxjjGQkUNnOsorVeavZZm1MovrOiEaiIlAZu6Jv8lNSs76Vt3hWn8wncoPxdd1sLUgFygfWGQissv6AN0vr3roijMezDrL84fyFv3CxLbaYlagZlLO2h4f1ejbt3p07u2XZACgT1GtFL4EQg2cjrPKoiROrexUwD8I5QhW0I2mjN79KeN0LPE7Oy78CCvtw8kHYXYMOM6OHEYt0QMwclZrHzeOYPgnsFsSWj4JbJYXgWNpislXek6Q8z7nPEj6XKKAZUJ2mvUX",
+      "estimatedCost": 8.5
+    },
+    {
+      "id": "induction_heater_module",
+      "name": "Induction Heating Driver",
+      "pins": [
+        "V+",
+        "V-",
+        "IN",
+        "PWM",
+        "COIL1",
+        "COIL2"
+      ],
+      "type": "module",
+      "partId": "945708ba-628c-4e08-8c12-1749f8e9b8be",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=2500W+ZVS+Induction+Heater+Board&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41n4R3+jycL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0BBPN257N?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$36.89",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005006866465032.html?pdp_npi=6%40dis%21USD%219.24%219.24%21%21%2162.49%2162.49%21%40212a7b8d17795915866181015e0ef0%2112000038560558016%21affd%21%21%21%211%210%21",
+            "price": "$9.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0CNCRQY8G?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$41.99",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0BBPN257N?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "120x240x85mm",
+      "productName": "2500W ZVS Induction Heater Board",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxHyHDtl8FDHReDUgMk2GyvtoHEZWoPXcOac7zgFISjlO7mJu7d4vUyuCcFbbQCm6IOTJw6F0ducrvmtpX9vCeahxonrZk4ZROTz0ptMQsx3Oubity5VtgDAPKcpxaGKYgbaXVNAWQjBaMq2eo6jacuwdB7c6X9T8uNV2AQfSdvo3Z6fJbtowvHMIre5hMyWWAkLxqKFXEuHt8Mio7a8cOOtI5XCO7M7UZYgHCEFWoaB4ZIjjqs2AqS7dxWSrHo8yVNl05tj9uDY72QYocofIA6qo6DPx6NFTa42uSNKuVc8aMZp6OVJ2DEvFnVUSVgPQ6jxkrWk6n4ObEHL13YRxz8dwnzb1wKLSGYzMmstecYEsDknPN63TP5ZfG8UJsDiYVCG3gyVr3oG0f1P7VBpThHS5yzFak2dMHTqeBkM0qMXwLUEMMHqnKPfUvx8RPgVeYzHPdcZNh2WvdNvV8ZGLK1wYPC5IxdCrqC81bMlkppMrOLdDtlXHVUfRzXUtRDeO7zhu3I8BljcSD4z1PiCngfp3A5ZyNDdgTpxfK22ZQgWoAhX8aZdabWtkOHWHqmkarzyYkI29bBDAEXcxNE1W09bvMR1rXWzUhMfyByzNwG8hWwqEAwVBVQSN8CLv4jXUXNCrufYi8DO7iNqJ3H89HlK7",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxHyHDtl8FDHReDUgMk2GyvtoHEZWoPXcOac7zgFISjlO7mJu7d4vUyuCcFbbQCm6IOTJw6F0ducrvmtpX9vCeahxonrZk4ZROTz0ptMQsx3Oubity5VtgDAPKcpxaGKYgbaXVNAWQjBaMq2eo6jacuwdB7c6X9T8uNV2AQfSdvo3Z6fJbtowvHMIre5hMyWWAkLxqKFXEuHt8Mio7a8cOOtI5XCO7M7UZYgHCEFWoaB4ZIjjqs2AqS7dxWSrHo8yVNl05tj9uDY72QYocofIA6qo6DPx6NFTa42uSNKuVc8aMZp6OVJ2DEvFnVUSVgPQ6jxkrWk6n4ObEHL13YRxz8dwnzb1wKLSGYzMmstecYEsDknPN63TP5ZfG8UJsDiYVCG3gyVr3oG0f1P7VBpThHS5yzFak2dMHTqeBkM0qMXwLUEMMHqnKPfUvx8RPgVeYzHPdcZNh2WvdNvV8ZGLK1wYPC5IxdCrqC81bMlkppMrOLdDtlXHVUfRzXUtRDeO7zhu3I8BljcSD4z1PiCngfp3A5ZyNDdgTpxfK22ZQgWoAhX8aZdabWtkOHWHqmkarzyYkI29bBDAEXcxNE1W09bvMR1rXWzUhMfyByzNwG8hWwqEAwVBVQSN8CLv4jXUXNCrufYi8DO7iNqJ3H89HlK7",
+      "estimatedCost": 125
+    },
+    {
+      "id": "drum_motor_driver",
+      "name": "Drum Motor Controller",
+      "pins": [
+        "VCC",
+        "GND",
+        "PHASE_A",
+        "PHASE_B",
+        "PHASE_C",
+        "PWM",
+        "DIR"
+      ],
+      "type": "actuator",
+      "partId": "3f2904cc-1007-4251-b370-212f7260111c",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=BLDC+Motor+Driver+10-50V+30A&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/411n0STw5NL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0F28LSWWM?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$195",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B07KR2FN89?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$219.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0CMQ56PKQ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$259.9",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/w/wholesale-72v-50a-80a-bldc-motor-controller.html",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0F28LSWWM?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "80x60x35mm",
+      "productName": "BLDC Motor Driver 10-50V 30A",
+      "purchaseUrl": "https://www.amazon.com/dp/B0F28LSWWM?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "aliexpressUrl": "https://s.click.aliexpress.com/e/_c3OIXQep",
+      "estimatedCost": 35
+    },
+    {
+      "id": "drum_motor",
+      "name": "Chamber Rotation Motor",
+      "pins": [
+        "U",
+        "V",
+        "W",
+        "HALL_VCC",
+        "HALL_GND",
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "type": "actuator",
+      "partId": "01af55ce-da3f-4739-b69e-5097d53f9f17",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=24V+60W+BLDC+Geared+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/418awCeDuHL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.aliexpress.com/item/1005010159206078.html?pdp_npi=6%40dis%21USD%21270.01%21202.51%21%21%211825.60%211369.20%21%402151fd2c17794033283531241e11e6%2112000051357032404%21affd%21%21%21%211%210%21",
+            "price": "$202.51",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0GF7X4PM9?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$19.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0G2LR85GW?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$39.89",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0GF7X4PM9?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "60x60x150mm",
+      "productName": "24V 60W BLDC Geared Motor",
+      "purchaseUrl": "https://www.digikey.com/en/products/result?keywords=24V+BLDC+Geared+Motor",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/NdpwztbAIgDMmxGbP8fFks7yUFfsHjzlImSYmA68h7xlMRgzueFsRgokQ9f9hcpVKttxtQE2VzIoqkXJXrpOr6uR3zv7mP4CDO9CddoFf4t0QE5DXPy8Pgjhz4irfQSEjEGUmy5yF3A5gJ9h3NYjLMgqIMqa3zcpq5E2BC3W5EbV40Dm9buQxWpZzw1lbX8Zm2kZtNIa4KyDieNjsH7IU6Yv8StELKVvT9r4eFAaXPGhwHsgaDqdNcmY116r3GC2YvsOopeiiZPhJrV0cwgOQDSkW93v7gVKDqPkXyZF1oSWa6wSAOeznMFVlVZDS01nXfhDa31rBSU0B8ngayGH88eKpK9ioIwArlHL8sG4y9L1NIVPYwK1U1Ddvxt3nYRV01oC0Rh6ExxaXR0CPo7o3Zkt5cWMTEwlISdwobV4A8QJjaQubwKn9eI43Xgg4ZkgsOwr7kDJHvGxwWUDOtWhIPR2DZTnKDTvqhR1F7ti9HaP9Mlm1GTVlrubSQ5qmYc1T1ySDJJdh5DVcR8KEXEjKFy3qJJPfb2ePlvIWqt9nFRpwZJjhqR1eWCIf8wBBzBKKXUluv6xzlqFCGRAoQHK6yzkpR9Hnb1ElD0s8aoyMXf2ytTMSUePILZ38kaKk2aKiqhQIg1TYZGtlEMhhZc7FHZoSqqtkBvd0aQ4Yz7WMQlzeb6eoZ6MHv76lZh4qu2l2kSbWHir8k9vwgNvkplStOOY99ByDZ19lQu1Hw1gXole1fd0uyS1Wv95E90TaCSkl3BO8ztBPEPTJOc730TjoamkMvCO3xIisCW9SyXc2OBCFM4avTszntB8yg2YXYlSWx4JsSHb2wZN9uDdq19PFDoStQovH1aldmb1qCTL7fR0a6F1MF3FAaI883m16GLaCdLEvOVUbt4gqJD3EW72nokhnPeExpxWRcT7tnjFhUCLBChxaAv7cnbWR2Gdi9l7dfRTA6tf5tE8JTCry2oCzu3Mk824uwT07fKjedALbXDSL",
+      "estimatedCost": 85
+    },
+    {
+      "id": "thermocouple_chamber",
+      "name": "Chamber Temperature Sensor",
+      "pins": [
+        "VIN",
+        "GND",
+        "SCK",
+        "CS",
+        "SO"
+      ],
+      "type": "sensor",
+      "partId": "a408b5e3-c9e0-43f6-91fc-788b61c704d2",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=MAX31855+K-Type+Thermocouple+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/4104-TpL05L._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,SO,SCK,CS"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.aliexpress.com/item/1005011939909889.html?pdp_npi=6%40dis%21USD%2110.58%215.29%21%21%2171.60%2135.80%21%402151fd2c17794651250253318e0e8d%2112000057082841387%21affd%21%21%21%211%210%21",
+            "price": "$5.29",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0CNXHQFWX?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$12.22",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0CD84KS77?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$11.92",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0CNXHQFWX?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "20x23x12mm",
+      "description": "Module to interface K-type thermocouple for melt zone temperature readings.",
+      "productName": "MAX31855 K-Type Thermocouple Module",
+      "purchaseUrl": "https://www.adafruit.com/product/264",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqoijbARpChHcyDwbASajIJ5sDP2tkKH7hbLbPgCvykIhSxCIrlRX5X0JNCOhHWU7Fomm9ZsEH4e8eK2NVE72ZWpj1BWHh9voEXXcIA8DhBbhUTZSOdLZJOJ6OIlU0UwLegOzqaiCdpP4MGE3JogK1k29SiTyS8cheekXCMhmlQza7NyOUJc8EjBNB81rBD0lLwU9HBBM9ZwmSTlfFvGLGng5QcTGe9A89o25nBRe8KRJTSZYfj6QAbdG37cscgk4dum5lAX31iCVkwg1hFCMVgnIX1PVTZ1OiZvuOC1D6XxvdZUx04huL8DQxArJmb1FYClAISFRm0dDLqbwzoPcl9sPcoOzHnLe7TF4CJzLqGCb9T6uljWyYPtvQ94gB0f5pgFf10WEYBKSUFubuZgLxpf2yY3kYxZPkLJDgIov2w23EljBRbxz8tgQ4zediH819IWpRwwxhI8KsiKfDcBgGFovb6W3BtjqEUDobccxAKodSgevfvuHvqBSzYMJlDSv3hictHNsQ8hBDN1lECwqZsagA0Q5x9IWs9WggUYNkT3IdMeZgmONu1H1pTvgAadMZko6N483JHZrBNJihrjmct52Il7TyZ2sKtUMvooBS1UAG5beFjr7buMUMYf316KybcTVfLJZ4JSkjheFFRlxdD",
+      "estimatedCost": 15
+    },
+    {
+      "id": "oxygen_sensor",
+      "name": "Oxygen Concentration Sensor",
+      "pins": [
+        "VCC",
+        "GND",
+        "TX",
+        "RX"
+      ],
+      "type": "sensor",
+      "partId": "87fc6893-6476-4af2-bcce-0653d38f924f",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Lox-02+Zirconium+Dioxide+Oxygen+Sensor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41usF5q4GPL._SL500_.jpg",
+      "quantity": 1,
+      "amazonUrl": "https://www.amazon.com/dp/B0GZCMSHZ3?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "20x20x25mm",
+      "productName": "Lox-02 Zirconium Dioxide Oxygen Sensor",
+      "purchaseUrl": "https://www.digikey.com/en/products/result?keywords=SST+Lox-02",
+      "aliexpressUrl": "https://s.click.aliexpress.com/e/_c3k6sg6N",
+      "estimatedCost": 95
+    },
+    {
+      "id": "vacuum_pump",
+      "name": "Atmospheric Purge Vacuum Pump",
+      "pins": [
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "e861e92a-a8ff-44ed-8d26-13909d01003b",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+DC+Diaphragm+Vacuum+Pump&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S2be0b02946c3457aa1bbc0f3243f1b0ep.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B08RCRJH9M?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$26.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005005792284115.html?pdp_npi=6%40dis%21USD%2121.09%216.96%21%21%21142.01%2146.86%21%402151fd3a17802048854886365e0e1f%2112000034369459790%21affd%21%21%21%211%210%21",
+            "price": "$6.96",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B08RCRJH9M?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "90x40x70mm",
+      "productName": "12V DC Diaphragm Vacuum Pump",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRwiWtTP8bAGi8EgisNEiDCNmV0fi4SWAkGM1Wr2NCmDzCiqZmYNmEIWNBrYAgc66YnjYXc7ZHiXLQIKG7ACfaB4pLFoQuEL9JkIV2CmBGGr39axORK82vMKQMCB2iK0nX9NPW9dT2lfQ21FqQHljPvOFMsQCL54nw59UiwtNndl61T4PSGmXXygrrIQNugjSL5qWUSIZ6rZcoArfUA4Wm2bvMamG4TY4CbbenAxib17y5GusdbfhIhBhbJbH2h7nUmhJ0mugXKVA79wJJUg1QdcYl9ouRtc44ZLOYTnyIG1KEdX2xTHyCwsx4m3jg0C04uRPj4QdimxTMPysaFRcnljq22n4Uc1XSudOTwg0COwCXZPCLbVE48mu9OHSiGg5mTzQ2qJPRnNhOKEkiOZPNZrkiUTrT7YwjmhROwVurD8PmdjS3drxfMAoBg2acaSbWt58WMgQIIWbSnj7sazmV9tl7tzWxDaPUQlJTU3V8W7OYhr0WWLbxzzW5lzgy5SdjFP2AKgIeHA9rRXYwxtiiYRjOhF3Jv2SvBgqjVPaOBe2H37YFfGRjw4rbj9Yfk5JuieDtLHpqt4qKTqlp0Rh26WGnvHGpj2Gyzw4kLUUIdbWDZfotaz7GjfSsXOCACWbM10pS7bZ4a1rbIjKQ93C0Bp",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRwiWtTP8bAGi8EgisNEiDCNmV0fi4SWAkGM1Wr2NCmDzCiqZmYNmEIWNBrYAgc66YnjYXc7ZHiXLQIKG7ACfaB4pLFoQuEL9JkIV2CmBGGr39axORK82vMKQMCB2iK0nX9NPW9dT2lfQ21FqQHljPvOFMsQCL54nw59UiwtNndl61T4PSGmXXygrrIQNugjSL5qWUSIZ6rZcoArfUA4Wm2bvMamG4TY4CbbenAxib17y5GusdbfhIhBhbJbH2h7nUmhJ0mugXKVA79wJJUg1QdcYl9ouRtc44ZLOYTnyIG1KEdX2xTHyCwsx4m3jg0C04uRPj4QdimxTMPysaFRcnljq22n4Uc1XSudOTwg0COwCXZPCLbVE48mu9OHSiGg5mTzQ2qJPRnNhOKEkiOZPNZrkiUTrT7YwjmhROwVurD8PmdjS3drxfMAoBg2acaSbWt58WMgQIIWbSnj7sazmV9tl7tzWxDaPUQlJTU3V8W7OYhr0WWLbxzzW5lzgy5SdjFP2AKgIeHA9rRXYwxtiiYRjOhF3Jv2SvBgqjVPaOBe2H37YFfGRjw4rbj9Yfk5JuieDtLHpqt4qKTqlp0Rh26WGnvHGpj2Gyzw4kLUUIdbWDZfotaz7GjfSsXOCACWbM10pS7bZ4a1rbIjKQ93C0Bp",
+      "estimatedCost": 22
+    },
+    {
+      "id": "load_cell_input",
+      "name": "Waste Input Load Cell",
+      "pins": [
+        "VCC",
+        "GND",
+        "DT",
+        "SCK"
+      ],
+      "type": "sensor",
+      "partId": "e7ea04d9-4ab8-474b-a646-d334aefa9e6d",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=TAL220+10kg+Load+Cell+with+HX711&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/21OGu7X8l-L._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.aliexpress.com/w/wholesale-tal220-50kg-load-cell-x4.html",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B09NP11YZK?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$11.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0FJRT17WY?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$163.55",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0GDMD8V88?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$58",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B09NP11YZK?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "80x13x13mm",
+      "productName": "TAL220 10kg Load Cell with HX711",
+      "purchaseUrl": "https://www.sparkfun.com/products/13329",
+      "aliexpressUrl": "https://s.click.aliexpress.com/e/_c4lCq8ct",
+      "estimatedCost": 12
+    },
+    {
+      "id": "gas_sensor_co",
+      "name": "Carbon Monoxide Monitor",
+      "pins": [
+        "VCC",
+        "GND",
+        "AO",
+        "DO"
+      ],
+      "type": "sensor",
+      "partId": "4e3bff7b-c227-4c71-ac88-f93fc989e93d",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=MQ-7+Gas+Sensor+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51hjo46Rq5S._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0978KXFCQ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$15.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005012176992683.html?pdp_npi=6%40dis%21USD%216.79%213.39%21%21%2145.74%2122.87%21%402141149b17801481666052494e1050%2112000057680421932%21affd%21%21%21%211%210%21",
+            "price": "$3.39",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0978KXFCQ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "32x20x22mm",
+      "description": "Detects carbon monoxide (CO). Heater powered by 5V, outputs analog voltage.",
+      "productName": "MQ-7 Gas Sensor Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRHh7hd31CAvBQ5wc3vRpTHLDa8yixJPaQc95O0wPHAId0uxO28AB9osS2zUJsG6sFT2rFNr5jgo9dOs4lbwsXvwj0OE1slggf4gPY4D1PSALqzORMT0sBiGRJh3vj7TTDNHHt9r1eVZ9igIlvVd2irHAusSUB3yhcWF3OMHRT35mZbNaHajlgEoM09awFYQc7IGnZUkKf2SNidvmxJO1cuuwc0faPfUZYpLfUDTQegLDpZDxCKqcgZTvZV978ONZ8CBj943i9IkIz9it6UTvLscUE1pQYkccXbiADw7k6Gnkvt9UG7htMpvEPKCGh64FXLavGHTkmqyze0dxp174m7sl0ovCR3So7l2yuQiiFZITz0E7HywHoF8Te5Sm8Tyumr3U3qZCmkFcjL9IxKC5hwyL9K1M2rXAjQAxc6krn4UaaLo3Dqy3OTgHwas3zGAUdkxrjbXoaJl8zasvYXYFnUXA3aWcNzshEV4twQ1Ad91RGuEpjeVJUsBG9axqq6a4vNh97WaMPylLyKIdcrwaEJSLI73wUBYyeA1CigFnM43zNsn7Pu39XmLdqyOtRD0RyiuL9dQxPvIMvTUvLziJmzlTQPT5kjmCZyLV0GPinJ1bAq2RhdLqmk5Enm7KElAXLv6xUV1qY5T3x9Olun6OoXp",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRHh7hd31CAvBQ5wc3vRpTHLDa8yixJPaQc95O0wPHAId0uxO28AB9osS2zUJsG6sFT2rFNr5jgo9dOs4lbwsXvwj0OE1slggf4gPY4D1PSALqzORMT0sBiGRJh3vj7TTDNHHt9r1eVZ9igIlvVd2irHAusSUB3yhcWF3OMHRT35mZbNaHajlgEoM09awFYQc7IGnZUkKf2SNidvmxJO1cuuwc0faPfUZYpLfUDTQegLDpZDxCKqcgZTvZV978ONZ8CBj943i9IkIz9it6UTvLscUE1pQYkccXbiADw7k6Gnkvt9UG7htMpvEPKCGh64FXLavGHTkmqyze0dxp174m7sl0ovCR3So7l2yuQiiFZITz0E7HywHoF8Te5Sm8Tyumr3U3qZCmkFcjL9IxKC5hwyL9K1M2rXAjQAxc6krn4UaaLo3Dqy3OTgHwas3zGAUdkxrjbXoaJl8zasvYXYFnUXA3aWcNzshEV4twQ1Ad91RGuEpjeVJUsBG9axqq6a4vNh97WaMPylLyKIdcrwaEJSLI73wUBYyeA1CigFnM43zNsn7Pu39XmLdqyOtRD0RyiuL9dQxPvIMvTUvLziJmzlTQPT5kjmCZyLV0GPinJ1bAq2RhdLqmk5Enm7KElAXLv6xUV1qY5T3x9Olun6OoXp",
+      "estimatedCost": 6.5
+    },
+    {
+      "id": "ui_display",
+      "name": "User Interface Touchscreen",
+      "pins": [
+        "5V",
+        "TX",
+        "RX",
+        "GND"
+      ],
+      "type": "display",
+      "partId": "728690a9-34fc-4c7a-b99d-9e776985be79",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Nextion+NX4827T043+4.3+inch+HMI&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41b93lzl7hL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0D4QNYPJ8?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$76.9",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005012078622469.html?pdp_npi=6%40dis%21USD%21105.20%21105.20%21%21%21709.34%21709.34%21%4021013cc017811889168192467e0fdb%2112000057449861485%21affd%21%21%21%211%210%21",
+            "price": "$105.2",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0D4QNYPJ8?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "120x74x15mm",
+      "description": "Resistive touch display for monitoring bottle status and entering patient data.",
+      "productName": "Nextion NX4827T043 4.3 inch HMI",
+      "purchaseUrl": "https://nextion.tech/basic-series-introduction/",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jya5wotgxIqK04Sr5xyPZ7iOoQ0ApIBGeIXItbExRDCjiULsJWyuKw2zc7LV8NZtyjCRJAHXkKOo7lPAYddq6bH6e5qHbn2ttywnpjKXXI3vq1Y3o7YeRCuG8dODYBd1FmFkZ38v1oYjgpgo1vorzyEmLG3gwtxUkEyogXIu6JLnGQOaTlkovXJIfSqPLURIyKEhkqQPdpTWLZDcVTlsekcGOxk37ddqVJhNxB7kPxYlrugCy5AgOy1EkHVOWB7GEJitCm5hO8vwsEZDKabR2xEaWxIB2bho4TdSHnMTJPfazOqlHwjQgKRDkJfk6icv9Vn7HEq3mJ6mew7AMkGdKgG1Q2WZ4tn6gDh2U2ciVYx8PpuriQcEySTi1RMvfYySomrPY0qTeb7rPjMw6ydbDyjD5K5ggpFXXTE1qtK2nW5h9XSjSjiILYCSgKMb79Y2WPkZpdVYMRvMjPqaIzjVxrAZt6ySFmvAYrBC93XUb0T6jD3mtEEACZdW4GvI0g1k3WjSfCLSmUt4zgyyDR9CY3LuV3H5Wcf6rlAzRY0oXZAyZQkoskVOkZhLtVnzvIf1ydKzl6vlA4dbw2eJR5k2QD9basW9oJivlnitYvBhQNXu3kKLU1luQlnepzURXrQ8JHUpXSgdBCRPWq3H7900gAcHN",
+      "estimatedCost": 42
+    },
+    {
+      "id": "power_supply_main",
+      "name": "Main Power Supply",
+      "pins": [
+        "AC_L",
+        "AC_N",
+        "FG",
+        "-V",
+        "+V"
+      ],
+      "type": "power",
+      "partId": "cca6903b-c06f-4d97-be88-5c060f63d244",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Mean+Well+LRS-350-24+24V+14.6A&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41Esl+MmKYL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.aliexpress.com/item/1005010802828846.html?pdp_npi=6%40dis%21USD%21103.45%2151.73%21%21%21698.05%21349.03%21%40210152bd17797041271236494e11e9%2112000053552638146%21affd%21%21%21%211%210%21",
+            "price": "$51.73",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B013ETVO12?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$27.35",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B013ETVO12?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "215x115x30mm",
+      "description": "Provides 24V DC power for the PoE switch and other system components requiring higher voltage.",
+      "productName": "Mean Well LRS-350-24 24V 14.6A",
+      "purchaseUrl": "https://www.mouser.com/ProductDetail/MEAN-WELL/LRS-350-24",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxhcQwUr0lOEukjiuZaL2AHmPAGwLjMbdkoPVoKxtAcO1md0XIsnprjpyW4DeP6swt1BwIhmkF0YQVCj6yJgCpo4VWKcHngylxsT23GP7osccQdbhwSbwtur1vlp7YAUqR3vEKcBy6s294TFUKHBr6pF3xyjvuUO0D695EIDejnAN6IiFVOqW4mvVDVVnK7aoghvSMKnu6KFjZSWduUoDDKfNAGfjHokEdI2fG0bfJJKzkCHhYegM4pf3gRNjj35FxbHSq1fyHRdHttX2BK7trF3jTBw07kcdEoJOVNasQ62ZLF9NHD54IEV69pNl4hTs6IMc5lJTC2JIaodAweY0teEZ0UkjvZDem2UFu99LH5Zjn8EqrRnyfchuKZB8i7uYwmfm1EQYeCNS6jdoGHFQVJ61WURd0KwsUPPDhHYERvmknjMh1FpdotoI5VWtJdZoCJPxDcidr7NCtZrGXl3M6WNzs6RrqyxerF58TJSof0tygC2VDXFNOoM0nGkQIfnV6h8A59pqcNpo1HQUXcjuSQyVUFDO1By7pkIvRVSavmmLlmlw9U4Wcw1DoNQHDgnhaNwpOh1ejUgzfWFbnDVeLEC1OwdRynJQjXEBl4A7t9RJkO30xEZkl44MPxatwcMpaqtDE0LbdIXIpRMsD97E0dkr",
+      "estimatedCost": 38
+    },
+    {
+      "id": "lid_lock_solenoid",
+      "name": "Safety Lid Interlock",
+      "pins": [
+        "V+",
+        "V-"
+      ],
+      "type": "actuator",
+      "partId": "89f02d10-2400-4b0f-8f60-1e4a25d731fa",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+Electromagnetic+Cabinet+Lock&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41tOt+8AA9L._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.aliexpress.com/w/wholesale-12v-electric-motorized-bolt-lock.html",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0G1GZHB39?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$39.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B07DW17J3Q?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$24.99",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0G1GZHB39?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "54x41x28mm",
+      "productName": "12V Electromagnetic Cabinet Lock",
+      "purchaseUrl": "https://www.adafruit.com/product/1512",
+      "aliexpressUrl": "https://s.click.aliexpress.com/e/_c3rD86Dn",
+      "estimatedCost": 10
+    },
+    {
+      "id": "thermal_insulation_layer",
+      "name": "Chamber Insulation",
+      "type": "enclosure",
+      "partId": "b176f987-301c-4f11-9f53-9246edb2a340",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Ceramic+Fiber+Insulation+Blanket&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31dIUi5WfDL._SL500_.jpg",
+      "material": "Ceramic Fiber",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B09QBZJ6XZ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$28.49",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/w/wholesale-ceramic-fiber-insulation-blanket.html",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B089KTMQX3?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$33.9",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B09QBZJ6XZ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "1000x600x25mm",
+      "description": "High-temperature insulation rated for 1200C to contain pyrolysis heat.",
+      "productName": "Ceramic Fiber Insulation Blanket",
+      "purchaseUrl": "https://www.amazon.com/dp/B09QBZJ6XZ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "aliexpressUrl": "https://s.click.aliexpress.com/e/_c3Q04fhF",
+      "estimatedCost": 35
+    },
+    {
+      "id": "high_temp_bearing_front",
+      "name": "Front Drum Bearing",
+      "type": "mechanism",
+      "partId": "bc0c90dd-c68f-4cc9-a9f5-e9c2c0b0e355",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=High+Temperature+Ball+Bearing&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41SRNeD7c5L._SL500_.jpg",
+      "material": "Chrome Steel",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0CX8CVTRH?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$8.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005002762552280.html?pdp_npi=6%40dis%21USD%214.00%212.92%21%21%214.00%212.92%21%402151fd2c17795354151366104e0e6c%2112000022065564827%21affd%21%21%21%211%210%21",
+            "price": "$2.92",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0CX8CVTRH?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "50x50x15mm",
+      "description": "Heat-stabilized bearing supporting the front of the rotating drum.",
+      "productName": "High Temperature Ball Bearing",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw274SzG2CkGlDHCRvLH5s4epd5iR42Csi9BkJzHH4D6ZoyBFHFgz05R61LxqCjLAgADomv4rCQ1YAMpHVargyvhkyqWQ1pupx8b1KvVge4LvAiLeZofcolbc7Mz89i2zsmSKs2zBcLLpbhxE1gU9VxjmdyBoPNTAkHUCJXjFMngSG4n8oBY2lRPbaPpIuIOrMmmkxfuZQg9jKha2v0EKjDbMwg4l5J1H69sEKNTr0MyH6JXxhQ0LRVxHAtEpiIzttK6wxhyLTphXGtgGmTP1w7vyXSU3pT9bS6h1BR6VQqhrc4k3bMeHJwaQKoNvS9ts1grfE0RRl9w9WiQOrt96ixqOGBIgreOKJ06KpdDTAiqzOlk6zNjw4WNl1rhSCldHTzm5sWhTjszr5uBhqlRIr1AlOaNLCUQ52o2wGFm9zBJSfta8Fd8SzaXylKJ6jwpe0o8c2q5xiivCpmCLxxLXztRg2nF8JGQe32ubXlKydBmPHBApwwBTwI07g7X7kKGenoBpXWXPgzsoxLGbAf0HIIHNTTtNiYHDter2ILiPiQRiUYEIl3QQBbxwJk0l3O7SDA7nMOKcYrTy6Q97HWa3zBoQcmmJaUdnOpOyzyYI1phDNhM3JFAJIVPgErSpmLbu3iWr6lXR8q8Aea9ZaNwSQtN",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw274SzG2CkGlDHCRvLH5s4epd5iR42Csi9BkJzHH4D6ZoyBFHFgz05R61LxqCjLAgADomv4rCQ1YAMpHVargyvhkyqWQ1pupx8b1KvVge4LvAiLeZofcolbc7Mz89i2zsmSKs2zBcLLpbhxE1gU9VxjmdyBoPNTAkHUCJXjFMngSG4n8oBY2lRPbaPpIuIOrMmmkxfuZQg9jKha2v0EKjDbMwg4l5J1H69sEKNTr0MyH6JXxhQ0LRVxHAtEpiIzttK6wxhyLTphXGtgGmTP1w7vyXSU3pT9bS6h1BR6VQqhrc4k3bMeHJwaQKoNvS9ts1grfE0RRl9w9WiQOrt96ixqOGBIgreOKJ06KpdDTAiqzOlk6zNjw4WNl1rhSCldHTzm5sWhTjszr5uBhqlRIr1AlOaNLCUQ52o2wGFm9zBJSfta8Fd8SzaXylKJ6jwpe0o8c2q5xiivCpmCLxxLXztRg2nF8JGQe32ubXlKydBmPHBApwwBTwI07g7X7kKGenoBpXWXPgzsoxLGbAf0HIIHNTTtNiYHDter2ILiPiQRiUYEIl3QQBbxwJk0l3O7SDA7nMOKcYrTy6Q97HWa3zBoQcmmJaUdnOpOyzyYI1phDNhM3JFAJIVPgErSpmLbu3iWr6lXR8q8Aea9ZaNwSQtN",
+      "estimatedCost": 18
+    },
+    {
+      "id": "high_temp_bearing_rear",
+      "name": "Rear Drum Bearing",
+      "type": "mechanism",
+      "partId": "bc0c90dd-c68f-4cc9-a9f5-e9c2c0b0e355",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=High+Temperature+Ball+Bearing&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41SRNeD7c5L._SL500_.jpg",
+      "material": "Chrome Steel",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0CX8CVTRH?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$8.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005002762552280.html?pdp_npi=6%40dis%21USD%214.00%212.92%21%21%214.00%212.92%21%402151fd2c17795354151366104e0e6c%2112000022065564827%21affd%21%21%21%211%210%21",
+            "price": "$2.92",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0CX8CVTRH?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "50x50x15mm",
+      "description": "Heat-stabilized bearing supporting the drive shaft end of the rotating drum.",
+      "productName": "High Temperature Ball Bearing",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw274SzG2CkGlDHCRvLH5s4epd5iR42Csi9BkJzHH4D6ZoyBFHFgz05R61LxqCjLAgADomv4rCQ1YAMpHVargyvhkyqWQ1pupx8b1KvVge4LvAiLeZofcolbc7Mz89i2zsmSKs2zBcLLpbhxE1gU9VxjmdyBoPNTAkHUCJXjFMngSG4n8oBY2lRPbaPpIuIOrMmmkxfuZQg9jKha2v0EKjDbMwg4l5J1H69sEKNTr0MyH6JXxhQ0LRVxHAtEpiIzttK6wxhyLTphXGtgGmTP1w7vyXSU3pT9bS6h1BR6VQqhrc4k3bMeHJwaQKoNvS9ts1grfE0RRl9w9WiQOrt96ixqOGBIgreOKJ06KpdDTAiqzOlk6zNjw4WNl1rhSCldHTzm5sWhTjszr5uBhqlRIr1AlOaNLCUQ52o2wGFm9zBJSfta8Fd8SzaXylKJ6jwpe0o8c2q5xiivCpmCLxxLXztRg2nF8JGQe32ubXlKydBmPHBApwwBTwI07g7X7kKGenoBpXWXPgzsoxLGbAf0HIIHNTTtNiYHDter2ILiPiQRiUYEIl3QQBbxwJk0l3O7SDA7nMOKcYrTy6Q97HWa3zBoQcmmJaUdnOpOyzyYI1phDNhM3JFAJIVPgErSpmLbu3iWr6lXR8q8Aea9ZaNwSQtN",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw274SzG2CkGlDHCRvLH5s4epd5iR42Csi9BkJzHH4D6ZoyBFHFgz05R61LxqCjLAgADomv4rCQ1YAMpHVargyvhkyqWQ1pupx8b1KvVge4LvAiLeZofcolbc7Mz89i2zsmSKs2zBcLLpbhxE1gU9VxjmdyBoPNTAkHUCJXjFMngSG4n8oBY2lRPbaPpIuIOrMmmkxfuZQg9jKha2v0EKjDbMwg4l5J1H69sEKNTr0MyH6JXxhQ0LRVxHAtEpiIzttK6wxhyLTphXGtgGmTP1w7vyXSU3pT9bS6h1BR6VQqhrc4k3bMeHJwaQKoNvS9ts1grfE0RRl9w9WiQOrt96ixqOGBIgreOKJ06KpdDTAiqzOlk6zNjw4WNl1rhSCldHTzm5sWhTjszr5uBhqlRIr1AlOaNLCUQ52o2wGFm9zBJSfta8Fd8SzaXylKJ6jwpe0o8c2q5xiivCpmCLxxLXztRg2nF8JGQe32ubXlKydBmPHBApwwBTwI07g7X7kKGenoBpXWXPgzsoxLGbAf0HIIHNTTtNiYHDter2ILiPiQRiUYEIl3QQBbxwJk0l3O7SDA7nMOKcYrTy6Q97HWa3zBoQcmmJaUdnOpOyzyYI1phDNhM3JFAJIVPgErSpmLbu3iWr6lXR8q8Aea9ZaNwSQtN",
+      "estimatedCost": 18
+    },
+    {
+      "id": "cyclone_separator",
+      "name": "Particulate Cyclone",
+      "type": "mechanism",
+      "partId": "e8321bb8-dfcf-4411-9707-78cf269af863",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Dust+Deputy+Cyclone&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "Anti-static Resin",
+      "quantity": 1,
+      "amazonUrl": "https://www.amazon.com/dp/B0CYN6KGVQ?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "150x150x300mm",
+      "description": "Centrifugal separator to remove bio-char dust and particulates from exhaust gas.",
+      "productName": "Dust Deputy Cyclone",
+      "purchaseUrl": "https://www.amazon.com/s?k=cyclone+dust+separator",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxGQL8L9MzRA8NxChqOHHN7DUoG6LWIXbfIKepnMfVLlgI4hxlly2NziQt2UjpbDsGHMDzoEsk9LRvzlyxHThi932XSX5V8waimfRl96Mqi0VcCVs7gjz5RbqoxSP5xPUHCVF7YAH2avZhSO4XWUAhMqHUbzaVYFPtAM3qyBJBouD5NJ7dIHK1PEqWu5kmHbO3DLStkdoIbrUDILWEwhgppqYMEUbGEZ1k68ebCOXL14XsVtrq0dFgSDxPZrqIDj1283Tc0Km0s432xItnPp1Mt886yreWh3k3adUjUx7ecZmLjenFDUWUrGnxE1jx5XaqnGqHku9cdbIeXZmy3PbxIDMEoY0J5TJhcn8oVeBg24yhozlMbdggfXFKGif3zRVcxrxxunpPPYZLx9GguSUCV27vlJrPuVcqv3p32d3a85X9vMhLVH3vHoTzdULHaAc5YeOv7SnHkMiR7cUNmEIBJqEv2qjzanz7ZkKQDS9tajdr5bH66B8ZMbHIFXKPb0ePVzZunLOh0EDpfLM7we6oPwgiqLOoJ9st8FVnq9Xas6pF9s778HXqvSq8o3phyfdmPgP1oPECoeQIeZ1r2MB8LqkYJ34zEZWfTWOgW4Ti7tIqXtZJO7NQTHxeaPC1gRSdzJAbH8phJrJP2EAiVHrAW8j",
+      "estimatedCost": 40
+    },
+    {
+      "id": "controller_mount",
+      "name": "Main Controller Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "main_controller",
+      "dimensions": "120x80x20mm",
+      "description": "Custom bracket to secure the main system controller to the frame.",
+      "estimatedCost": 3,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "ui_bezel",
+      "name": "Display Bezel",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "ABS",
+      "quantity": 1,
+      "mountsFor": "ui_display",
+      "dimensions": "160x100x15mm",
+      "description": "Flush-mount bezel for the touchscreen user interface.",
+      "estimatedCost": 5,
+      "printSettings": "20% infill, 0.15mm layer"
+    },
+    {
+      "id": "motor_mount_drum",
+      "name": "Drum Motor Bracket",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "Nylon",
+      "quantity": 1,
+      "mountsFor": "drum_motor",
+      "dimensions": "80x80x45mm",
+      "description": "Reinforced mount for the drum rotation motor with vibration damping.",
+      "estimatedCost": 8,
+      "printSettings": "60% infill, 0.2mm layer"
+    },
+    {
+      "id": "induction_coil_stator",
+      "name": "Induction Coil Housing",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "Polycarbonate",
+      "quantity": 1,
+      "mountsFor": "induction_heater_module",
+      "dimensions": "350x350x40mm",
+      "description": "Non-conductive high-temp spacer to hold induction coils around the drum.",
+      "estimatedCost": 15,
+      "printSettings": "Solid, 0.2mm layer"
+    },
+    {
+      "id": "solenoid_latch_mount",
+      "name": "Lid Lock Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "lid_lock_solenoid",
+      "dimensions": "40x30x60mm",
+      "description": "Mechanical housing for the safety interlock solenoid.",
+      "estimatedCost": 2.5,
+      "printSettings": "40% infill, 0.2mm layer"
+    },
+    {
+      "id": "t_nuts_2020",
+      "name": "Frame T-Nuts",
+      "type": "misc",
+      "partId": "ab1c859b-9167-469c-b9f0-e3ea096a6797",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=M5+T-Slot+Nuts&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51rW1F-HW2L._SL500_.jpg",
+      "material": "Carbon Steel",
+      "quantity": 50,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0BK75LJNF?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$6.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007342221792.html?pdp_npi=6%40dis%21USD%218.57%214.80%21%21%2157.94%2132.45%21%4021013cc017793447938345164e0e0e%2112000040344397854%21affd%21%21%21%211%210%21",
+            "price": "$4.8",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0B211BNMS?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$6.99",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0BK75LJNF?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "10x6x4mm",
+      "description": "Nuts for 2020 extrusion profiles.",
+      "productName": "M5 T-Slot Nuts",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqFVjHhN7BMa8V4600PsYXXFaO58iUrUpszTZvwONHt2Vv9OY6dMIZNOoSso6r0N9iYIQiKxAobhiYArMzUto21vOJjIa85zlZeEKGEreHzOVDyPVLIbQLcwH1BiijViCrsGBWEkITFR7I36kKQxANRmHqkX0MZuxeV67v4Gw80r98aO6iyqQxiqAHaVDlkOTcqg55PLklMIVcrxVvkhkssbqJTuBqVfZTEcXN2wkHMgG0S8JQbxOX4VRSw43d6HlXh8LtVwYerLIgDNXgAMP1izX0uxDE3AsjQhBbQsOvOVhiq5slnMRDZkWKROXHk99tolpIIWp8LLlQSJzasfNI9i6beALaNpNCVAkEyEr7Bf1mHJQClnoobamN1W6OdyQsSX1hw0hBnLEEOmI4Lkq7UsuxYUsnr0wMV4nB9YVEvvL2MHVV1QQl2j3SOUUpcr94XwgD4SPoWlVH50bXtc1fuK51flta8gwbaGK32xFUmone2f9bPGmpGwyDdFDE8JpAM172iDl2aY4bb5nq19tMGRimTQrW93tqPI7HbI5PKS73RKbrALiU2tapjja1jNYTE8VwqU1MBIMjhIjVxZtj5fBkU0uouUv8sJ8hBymLB3vIwW1wjekQX8LvErdjK7fred93sePOiskQ1fOIkWszN",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqFVjHhN7BMa8V4600PsYXXFaO58iUrUpszTZvwONHt2Vv9OY6dMIZNOoSso6r0N9iYIQiKxAobhiYArMzUto21vOJjIa85zlZeEKGEreHzOVDyPVLIbQLcwH1BiijViCrsGBWEkITFR7I36kKQxANRmHqkX0MZuxeV67v4Gw80r98aO6iyqQxiqAHaVDlkOTcqg55PLklMIVcrxVvkhkssbqJTuBqVfZTEcXN2wkHMgG0S8JQbxOX4VRSw43d6HlXh8LtVwYerLIgDNXgAMP1izX0uxDE3AsjQhBbQsOvOVhiq5slnMRDZkWKROXHk99tolpIIWp8LLlQSJzasfNI9i6beALaNpNCVAkEyEr7Bf1mHJQClnoobamN1W6OdyQsSX1hw0hBnLEEOmI4Lkq7UsuxYUsnr0wMV4nB9YVEvvL2MHVV1QQl2j3SOUUpcr94XwgD4SPoWlVH50bXtc1fuK51flta8gwbaGK32xFUmone2f9bPGmpGwyDdFDE8JpAM172iDl2aY4bb5nq19tMGRimTQrW93tqPI7HbI5PKS73RKbrALiU2tapjja1jNYTE8VwqU1MBIMjhIjVxZtj5fBkU0uouUv8sJ8hBymLB3vIwW1wjekQX8LvErdjK7fred93sePOiskQ1fOIkWszN",
+      "estimatedCost": 0.1
+    },
+    {
+      "id": "collection_drawer",
+      "name": "Biochar Drawer",
+      "type": "enclosure",
+      "partId": "b621ed6a-e508-4223-bc23-c134aef6d833",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Powder+Coated+Steel+Bin&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41QgMaQAmRL._SL500_.jpg",
+      "material": "Powder Coated Steel",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0GTYPL191?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$209.99",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0GTYPL191?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "250x300x150mm",
+      "description": "Removable airtight drawer for collecting the finished biochar product.",
+      "productName": "Powder Coated Steel Bin",
+      "purchaseUrl": "https://www.homedepot.com/s/metal+storage+bin",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/NdpwztbAIgDMmxGbP8fFks7yUFfsHjzlImSYmA68h7xlMRgzueFsRgokQ9f9hcpVKttxtQE2VzIoqkXJXrpOr6uR3zv7mP4CDO9CddoFf4t0QE5DXPy8Pgjhz4irfQSEjEGUmy5yF3A5gJ9h3NYjLMgqIMqa3zcpq5E2BC3W5EbV40Dm9buQxWpZzw1lbX8Zm2kZtNIa4KyDieNjsH7IU6Yv8StELKVvT9r4eFAaXPGhwHsgaDqdNcmY116r3GC2YvsOopeiiZPhJrV0cwgOQDSkW93v7gVKDqPkXyZF1oSWa6wSAOeznMFVlVZe0FTVXrSrewC8sjJwA6ZSqYnlEEFJTzeHitbE0GYiCftsKWkdec3tL54WdatRc2MaLamEPNMghDQvoXhsWIHuB2bRpxeh0RLXRjLkPe9abKaVhiGbt0aK8hKYa29A5ZS7U2CwAIEQkk1syDwQEhHYqPZ1gS5kW4E5cxojjVrlY3GvEny5sNarElgBZLYSrxxHHat8MsKRa2Cay446rSnmOyK0wbUJBBzuFrHDMrLaRENhGwGPHu5DOlline3j9nCC8Do0FmvhZ50U5ohHDH3RQdWjtUmkp8hmvf6cJjb4zdjsuYzMN4rQ4WtS0IapdfAPea1Yak8BntP4Zr2Rs168doUyuVp8kejKUgtCIg4T8BpYycQY43WPW6josuFJRnPiGh4hu2ZTrfcza9ZShnmUUCIwHnBXTp1prsjaooXa03iN1PEFEPvqKTvZH4s0EyFp6mBHOrXamNNV5JdXhexQhl6H76RjjmVioMDZEYTgB0lewdYje9UXTCkt3pyQe0C7x447ieS4qBHQx8tx1V2oj9JTOwjFTvCWAAhxsc2ACaRPltIKRRCnRvNTN69S9EidcdUDL1kRmHViLHxiICCzHkgY2PuXc4SvcYYAANXOOzIMNTqdxHAJciPTCgFQHC8c15wimmrvwqww8pWKRu99WOPqCa8hgmOlpIPIQSgFdl6v5BWen",
+      "estimatedCost": 32
+    },
+    {
+      "id": "drum_motor_driver_mount",
+      "name": "Drum Motor Controller Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "drum_motor_driver",
+      "dimensions": "50x50x20mm",
+      "description": "Per-position bracket for the Drum Motor Controller with M3 mounting holes matched to its bolt pattern. Rated for the actuator's continuous torque/load class.",
+      "purchaseUrl": "",
+      "estimatedCost": 2,
+      "printSettings": "30% infill, 0.2mm layer, 4 perimeters"
+    },
+    {
+      "id": "thermocouple_chamber_mount",
+      "name": "Chamber Temperature Sensor Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "thermocouple_chamber",
+      "dimensions": "30x30x15mm",
+      "description": "Form-fitting cradle for the Chamber Temperature Sensor that holds the sensing surface in its rated orientation. Snap-fit retention so it can be removed for calibration without tools.",
+      "purchaseUrl": "",
+      "estimatedCost": 2,
+      "printSettings": "30% infill, 0.2mm layer, 4 perimeters"
+    },
+    {
+      "id": "oxygen_sensor_mount",
+      "name": "Oxygen Concentration Sensor Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "oxygen_sensor",
+      "dimensions": "30x30x15mm",
+      "description": "Form-fitting cradle for the Oxygen Concentration Sensor that holds the sensing surface in its rated orientation. Snap-fit retention so it can be removed for calibration without tools.",
+      "purchaseUrl": "",
+      "estimatedCost": 2,
+      "printSettings": "30% infill, 0.2mm layer, 4 perimeters"
+    },
+    {
+      "id": "vacuum_pump_mount",
+      "name": "Atmospheric Purge Vacuum Pump Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "vacuum_pump",
+      "dimensions": "50x50x20mm",
+      "description": "Per-position bracket for the Atmospheric Purge Vacuum Pump with M3 mounting holes matched to its bolt pattern. Rated for the actuator's continuous torque/load class.",
+      "purchaseUrl": "",
+      "estimatedCost": 2,
+      "printSettings": "30% infill, 0.2mm layer, 4 perimeters"
+    },
+    {
+      "id": "load_cell_input_mount",
+      "name": "Waste Input Load Cell Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "load_cell_input",
+      "dimensions": "30x30x15mm",
+      "description": "Form-fitting cradle for the Waste Input Load Cell that holds the sensing surface in its rated orientation. Snap-fit retention so it can be removed for calibration without tools.",
+      "purchaseUrl": "",
+      "estimatedCost": 2,
+      "printSettings": "30% infill, 0.2mm layer, 4 perimeters"
+    },
+    {
+      "id": "gas_sensor_co_mount",
+      "name": "Carbon Monoxide Monitor Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "gas_sensor_co",
+      "dimensions": "30x30x15mm",
+      "description": "Form-fitting cradle for the Carbon Monoxide Monitor that holds the sensing surface in its rated orientation. Snap-fit retention so it can be removed for calibration without tools.",
+      "purchaseUrl": "",
+      "estimatedCost": 2,
+      "printSettings": "30% infill, 0.2mm layer, 4 perimeters"
+    },
+    {
+      "id": "viton_gasket_v2",
+      "name": "High-Temp Viton Gasket",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Viton+75A+Durometer+Gasket+Sheet&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "quantity": 1,
+      "description": "High-temperature resistant seal for pyrolysis chamber with 75A shore hardness.",
+      "productName": "Viton 75A Durometer Gasket Sheet",
+      "purchaseUrl": "https://www.mcmaster.com/viton-gaskets/",
+      "estimatedCost": 25
+    },
+    {
+      "id": "high_temp_bolts_kit",
+      "name": "High-Temp Loctite Bolts",
+      "type": "misc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=M5+Hex+Head+Bolts+with+Pre-applied+Loctite+2422&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "quantity": 20,
+      "description": "Fasteners with high-temperature thread locker pre-applied to prevent loosening.",
+      "productName": "M5 Hex Head Bolts with Pre-applied Loctite 2422",
+      "purchaseUrl": "https://www.mcmaster.com/loctite-bolts/",
+      "estimatedCost": 15
+    },
+    {
+      "id": "shielded_stp_cable",
+      "name": "Shielded STP Thermocouple Wire",
+      "pins": [
+        "S_POS",
+        "S_NEG",
+        "SHIELD"
+      ],
+      "type": "other",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Type+K+Shielded+Twisted+Pair+Extension+Wire&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31OHmuRz7BL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Shielded twisted-pair cable to eliminate electromagnetic interference on the temperature signal.",
+      "productName": "Type K Shielded Twisted Pair Extension Wire",
+      "purchaseUrl": "https://www.omega.com/en-us/temperature-measurement/thermocouples/p/shielded-wire",
+      "estimatedCost": 12
+    },
+    {
+      "id": "fermentation_vessel",
+      "name": "5 Gallon Fermentation Core",
+      "type": "enclosure",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=5+Gallon+Glass+Carboy+with+Airlock&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "quantity": 1,
+      "description": "Glass primary fermenter for brewing the Ancient Evolution Juice feedstock.",
+      "productName": "5 Gallon Glass Carboy with Airlock",
+      "purchaseUrl": "https://www.northernbrewer.com/products/5-gallon-glass-carboy",
+      "estimatedCost": 45
+    },
+    {
+      "id": "sonic_transducer",
+      "name": "Resonance Program Transducer",
+      "pins": [
+        "L+",
+        "L-"
+      ],
+      "type": "actuator",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=25W+4+Ohm+Bone+Conduction+Surface+Transducer&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31bq0RE-I6L._SL500_.jpg",
+      "quantity": 1,
+      "description": "Vibration transducer mounted to the fermenter to imprint sonic frequencies.",
+      "productName": "25W 4 Ohm Bone Conduction Surface Transducer",
+      "purchaseUrl": "https://www.parts-express.com/Dayton-Audio-DAEX25-4-Sound-Exciter-Pair-25W-4-Ohm-295-214",
+      "estimatedCost": 18.5
+    },
+    {
+      "id": "audio_amplifier",
+      "name": "Sonic Frequency Amplifier",
+      "pins": [
+        "5V",
+        "GND",
+        "L_IN",
+        "R_IN",
+        "L+",
+        "L-",
+        "R+",
+        "R-"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=PAM8403+5V+Audio+Amplifier+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51n-m9wFpDL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Small amplifier to drive the sonic transducer from the MCU's DAC output.",
+      "productName": "PAM8403 5V Audio Amplifier Module",
+      "purchaseUrl": "https://www.adafruit.com/product/1552",
+      "estimatedCost": 4.5
+    },
+    {
+      "id": "elixir_dosing_pump",
+      "name": "Juice Injection Pump",
+      "pins": [
+        "V+",
+        "V-"
+      ],
+      "type": "actuator",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+Peristaltic+Dosing+Pump&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31iC9YwLFqL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Dosing pump for precise application of juice concentrate to biochar.",
+      "productName": "12V Peristaltic Dosing Pump",
+      "purchaseUrl": "https://www.amazon.com/dp/B01IUVHB8E",
+      "estimatedCost": 15
+    },
+    {
+      "id": "dosing_relay",
+      "name": "Pump Power Relay",
+      "pins": [
+        "VCC",
+        "GND",
+        "IN",
+        "COM",
+        "NO"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Single+Channel+5V+Relay+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/515jw7E5tgL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Relay for controlling the 12V dosing pump from the 3.3V MCU.",
+      "productName": "Single Channel 5V Relay Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqOAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqO",
+      "estimatedCost": 3.5
+    },
+    {
+      "id": "oak_aging_barrel",
+      "name": "Elixir Aging Vault",
+      "type": "enclosure",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=5L+American+White+Oak+Barrel&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "quantity": 1,
+      "description": "Oak barrel for secondary activation and long-term aging of the biochar elixir.",
+      "productName": "5L American White Oak Barrel",
+      "purchaseUrl": "https://www.amazon.com/dp/B0068S1R1S",
+      "estimatedCost": 65
+    },
+    {
+      "id": "ph_sensor_juice",
+      "name": "Fermentation pH Probe",
+      "pins": [
+        "VCC",
+        "GND",
+        "AOUT"
+      ],
+      "type": "sensor",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Analog+pH+Sensor+Kit&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41kfM-oVf8L._SL500_.jpg",
+      "quantity": 1,
+      "description": "Monitors juice pH during the 5-day fermentation period.",
+      "productName": "Analog pH Sensor Kit",
+      "purchaseUrl": "https://www.dfrobot.com/product-1025.html",
+      "estimatedCost": 28
+    },
+    {
+      "id": "pre_saturation_pump",
+      "name": "Pre-Saturation Dosing Pump",
+      "pins": [
+        "V+",
+        "V-"
+      ],
+      "type": "actuator",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+Peristaltic+Dosing+Pump&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31iC9YwLFqL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Injects nutrient juice into the raw organic waste at the input stage.",
+      "productName": "12V Peristaltic Dosing Pump",
+      "purchaseUrl": "https://www.amazon.com/dp/B01IUVHB8E",
+      "estimatedCost": 15
+    },
+    {
+      "id": "quenching_pump",
+      "name": "Quenching Dosing Pump",
+      "pins": [
+        "V+",
+        "V-"
+      ],
+      "type": "actuator",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+Peristaltic+Dosing+Pump&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31iC9YwLFqL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Infuses the hot sterile biochar with nutrient juice for final quenching.",
+      "productName": "12V Peristaltic Dosing Pump",
+      "purchaseUrl": "https://www.amazon.com/dp/B01IUVHB8E",
+      "estimatedCost": 15
+    },
+    {
+      "id": "relay_pre_sat",
+      "name": "Pre-Saturation Relay",
+      "pins": [
+        "VCC",
+        "GND",
+        "IN",
+        "COM",
+        "NO"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Single+Channel+5V+Relay+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/515jw7E5tgL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Controls the 12V pre-saturation pump from the MCU.",
+      "productName": "Single Channel 5V Relay Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqO",
+      "estimatedCost": 3.5
+    },
+    {
+      "id": "relay_quench",
+      "name": "Quenching Relay",
+      "pins": [
+        "VCC",
+        "GND",
+        "IN",
+        "COM",
+        "NO"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Single+Channel+5V+Relay+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/515jw7E5tgL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Controls the 12V quenching pump from the MCU.",
+      "productName": "Single Channel 5V Relay Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqO",
+      "estimatedCost": 3.5
+    },
+    {
+      "id": "phosphorus_pump",
+      "name": "Phosphorus Dosing Pump",
+      "pins": [
+        "V+",
+        "V-"
+      ],
+      "type": "actuator",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+Peristaltic+Dosing+Pump&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31iC9YwLFqL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Dosing pump dedicated to injecting phosphorus fertilizer into the collection drawer.",
+      "productName": "12V Peristaltic Dosing Pump",
+      "purchaseUrl": "https://www.amazon.com/dp/B01IUVHB8E",
+      "estimatedCost": 15
+    },
+    {
+      "id": "relay_phosphorus",
+      "name": "Phosphorus Control Relay",
+      "pins": [
+        "VCC",
+        "GND",
+        "IN",
+        "COM",
+        "NO"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Single+Channel+5V+Relay+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/515jw7E5tgL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Relay module to control the phosphorus pump via the microcontroller.",
+      "productName": "Single Channel 5V Relay Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqO",
+      "estimatedCost": 3.5
+    },
+    {
+      "id": "phosphorus_reservoir",
+      "name": "Phosphorus Fertilizer Tank",
+      "type": "enclosure",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=2L+HDPE+Chemical+Storage+Jug&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "quantity": 1,
+      "description": "Corrosion-resistant reservoir for liquid phosphorus fertilizer.",
+      "productName": "2L HDPE Chemical Storage Jug",
+      "purchaseUrl": "https://www.amazon.com/s?k=2L+HDPE+jug",
+      "estimatedCost": 12
+    },
+    {
+      "id": "ultrasonic_synthesizer",
+      "name": "Ultrasonic Synthesis Bath",
+      "pins": [
+        "L",
+        "N",
+        "GND",
+        "CTRL_IN"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Industrial+Digital+Ultrasonic+Cleaner+17Hz+Tuning&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41nogSwpReL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Used to apply the 17Hz axiomatic pulse to the 7:8 phosphorus-humic matrix.",
+      "productName": "Industrial Digital Ultrasonic Cleaner 17Hz Tuning",
+      "purchaseUrl": "https://www.amazon.com/s?k=industrial+ultrasonic+cleaner+adjustable+frequency",
+      "estimatedCost": 145
+    },
+    {
+      "id": "nano_filter_module",
+      "name": "0.2um Nano Filter",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Inline+PES+Nano-filtration+Capsule&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "quantity": 1,
+      "description": "Final 0.2 micron filter to stabilize the bio-polymeric solution for storage.",
+      "productName": "Inline PES Nano-filtration Capsule",
+      "purchaseUrl": "https://www.mcmaster.com/filters/micron-rating~0-2/",
+      "estimatedCost": 35
+    },
+    {
+      "id": "ssr_ultrasonic",
+      "name": "Ultrasonic Power Relay",
+      "pins": [
+        "IN+",
+        "IN-",
+        "L1",
+        "T1"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=25A+Solid+State+Relay+DC-AC&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51syf6iCmZL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Allows the ESP32 to trigger the high-power ultrasonic bath.",
+      "productName": "25A Solid State Relay DC-AC",
+      "purchaseUrl": "https://www.digikey.com/en/products/result?keywords=SSR-25DA",
+      "estimatedCost": 12.5
+    },
+    {
+      "id": "magnesium_catalyst_pump",
+      "name": "Delta-1 Catalyst Pump",
+      "pins": [
+        "V+",
+        "V-"
+      ],
+      "type": "actuator",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=12V+Micro+Peristaltic+Pump&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/31iC9YwLFqL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Dropwise injector for Magnesium Amide (Delta-1 Catalyst).",
+      "productName": "12V Micro Peristaltic Pump",
+      "purchaseUrl": "https://www.amazon.com/dp/B01IUVHB8E",
+      "estimatedCost": 18
+    },
+    {
+      "id": "relay_catalyst",
+      "name": "Catalyst Control Relay",
+      "pins": [
+        "VCC",
+        "GND",
+        "IN",
+        "COM",
+        "NO"
+      ],
+      "type": "module",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Single+Channel+5V+Relay+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/515jw7E5tgL._SL500_.jpg",
+      "quantity": 1,
+      "description": "Triggers the catalyst pump for 15-node prime anchor formation.",
+      "productName": "Single Channel 5V Relay Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRqO",
+      "estimatedCost": 3.5
+    },
+    {
+      "id": "induction_heater_module_2",
+      "name": "Secondary Induction Heater",
+      "productName": "2500W ZVS Induction Heater Board",
+      "category": "electrical",
+      "type": "module",
+      "quantity": 1,
+      "estimatedCost": 125,
+      "purchaseUrl": "https://www.aliexpress.com/w/wholesale-2500W-ZVS-induction-heater.html",
+      "description": "Second driver for dual-zone heating to achieve 5kW total power output.",
+      "pins": [
+        "V+",
+        "V-",
+        "IN",
+        "PWM",
+        "COIL1",
+        "COIL2"
+      ],
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=2500W+ZVS+Induction+Heater+Board&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "imageUrl": "https://imgs.search.brave.com/k3BwQ3uDr6vCqL-Rt_FiiyWC-Tn0EXubwjClNoHZcPo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTFGc0ZyamQ1ekwu/anBn"
+    },
+    {
+      "id": "induction_coil_stator_2",
+      "name": "Secondary Coil Housing",
+      "productName": "Custom PC Coil Spacer",
+      "category": "mechanical",
+      "type": "3d_printed",
+      "quantity": 1,
+      "estimatedCost": 15,
+      "purchaseUrl": "",
+      "description": "High-temp housing for the second induction coil zone."
+    },
+    {
+      "id": "induction_power_supply",
+      "name": "Induction Power Supply",
+      "productName": "48V 3000W Switching Power Supply",
+      "category": "electrical",
+      "type": "power",
+      "quantity": 1,
+      "estimatedCost": 185,
+      "purchaseUrl": "https://www.amazon.com/dp/B08GP8G289",
+      "description": "High-wattage power supply required for the 2500W induction heating driver.",
+      "pins": [
+        "AC_L",
+        "AC_N",
+        "FG",
+        "V-",
+        "V-",
+        "V-",
+        "V-",
+        "V+",
+        "V+",
+        "V+",
+        "V+"
+      ],
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=48V+3000W+Switching+Power+Supply&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "imageUrl": "https://m.media-amazon.com/images/I/51fR+TmJ4NL._SL500_.jpg"
+    },
+    {
+      "id": "high_current_bus_bar",
+      "name": "DC Power Bus Bar",
+      "productName": "250A 4-Stud Bus Bar with Cover",
+      "category": "electrical",
+      "type": "other",
+      "quantity": 1,
+      "estimatedCost": 24,
+      "purchaseUrl": "https://www.amazon.com/dp/B08V5N4VXL",
+      "description": "Heavy-duty distribution block for high-current 48V induction rails.",
+      "pins": [
+        "POS_STUD",
+        "NEG_STUD"
+      ],
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=250A+4-Stud+Bus+Bar+with+Cover&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S018aac3f1d584e37bdf86318585d8a5fX.jpg"
+    },
+    {
+      "id": "logic_shifter_induction",
+      "name": "Logic Level Shifter",
+      "productName": "4-Channel Bi-Directional Logic Level Converter",
+      "category": "electrical",
+      "type": "module",
+      "quantity": 1,
+      "estimatedCost": 4.5,
+      "purchaseUrl": "https://www.adafruit.com/product/757",
+      "description": "Converts 3.3V MCU signals to 5V levels for the induction driver control pin.",
+      "pins": [
+        "HV",
+        "GND",
+        "HV1",
+        "HV2",
+        "LV",
+        "LV1",
+        "LV2"
+      ],
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=4-Channel+Bi-Directional+Logic+Level+Converter&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "imageUrl": "https://m.media-amazon.com/images/I/5113fyS3t+L._SL500_.jpg"
+    }
+  ],
+  "notes": [
+    "residential organic waste",
+    "induction-assisted pyrolysis",
+    "oxygen-free carbonization",
+    "sterile biochar production",
+    "double-wall stainless steel",
+    "multi-stage gas treatment",
+    "industrial microcontroller"
+  ],
+  "projectName": "Biochar Carbonization Bin",
+  "originalPrompt": "Automated Residential Organic Waste Carbonization Bin (AROW-CB)\nProject Designation\nAROW-CB Mk I Automated Residential Organic Waste Carbonization Bin\nExecutive Summary\nThe AROW-CB is a smart waste-processing appliance designed to separate and process organic refuse through an enclosed oxygen-controlled carbonization cycle.\nUnlike conventional compost bins which rely upon aerobic decomposition, the AROW-CB converts organic waste into sterile carbon-rich biochar through controlled pyrolysis.\nThe system automatically:\nAccepts organic household waste\nMechanically tumbles material\nMonitors fill levels\nSeals processing chamber\nRemoves oxygen\nConducts induction-assisted pyrolysis\nCollects resulting biochar\nStores finished product in removable drawer\nIntended Feedstocks\nAcceptable\nVegetable scraps\nFruit scraps\nCoffee grounds\nTea leaves\nEggshells\nPaper towels\nYard waste\nLeaves\nGrass clippings\nNot Recommended\nPlastics\nGlass\nMetal\nBatteries\nChemicals\nPressurized containers\nHazardous waste\nSystem Architecture\nUpper Loading Assembly\nSmart Lid\nFeatures:\nSoft-close mechanism\nLoad sensor\nOrganic material detector\nSafety lock\nComponents:\nWeight sensors\nOptical sensors\nProximity detector\nPrimary Processing Drum\nRotating Chamber\nConstruction:\nDouble-wall stainless steel\nCeramic thermal insulation\nInduction-compatible shell\nCapacity:\n20–40 liters\nRotation:\nBidirectional\nMotor:\nBrushless DC motor\nSpeed:\n1–10 RPM\nPurpose:\nHomogenization\nMoisture distribution\nFeedstock conditioning\nAutomated Tumble Cycle\nWhen new waste is deposited:\nLid closes\nChamber rotates\nCycle:\n30 seconds clockwise\n30 seconds counterclockwise\nPurpose:\nBreak up clumps\nPrevent anaerobic pockets\nImprove processing consistency\nOxygen Management System\nSealing Stage\nOnce:\nFill threshold reached or\nTimer expires\nSystem enters Process Mode.\nComponents:\nSilicone gaskets\nMotorized sealing gate\nVacuum-rated chamber\nAtmospheric Purge\nThe chamber atmosphere is replaced with inert gas.\nRecommended:\nNitrogen\nAlternative:\nCarbon dioxide\nPurpose:\nPrevent combustion\nEnable pyrolysis\nSensors:\nOxygen sensor\nPressure sensor\nTarget:\nO₂ below 1%\nThermal Processing Module\nInduction Heating System\nHeating Method:\nElectromagnetic induction coil surrounding chamber.\nAdvantages:\nNo exposed heating elements\nEfficient energy transfer\nReduced fire risk\nPyrolysis Cycle\nProcessing Temperature:\n300°C–500°C\nOperating Atmosphere:\nOxygen-free\nDuration:\n1–3 hours\nResults:\nOrganic matter converts into:\nBiochar\nWater vapor\nVolatile gases\nVapor Treatment System\nGas Handling Assembly\nOutputs routed through:\nStage 1\nCyclone separator\nRemoves particulates\nStage 2\nCatalytic oxidizer\nDestroys VOCs\nStage 3\nActivated carbon filter\nOdor removal\nStage 4\nHEPA filter\nFinal air purification\nCooling Phase\nFollowing pyrolysis:\nHeating disabled\nChamber remains sealed\nControlled cooling begins\nTarget Temperature:\nBelow 40°C\nSafety Interlock:\nPrevents opening during cooldown\nBiochar Recovery System\nDischarge Mechanism\nAfter cooling:\nInternal auger rotates.\nBiochar transferred into:\nCollection Drawer\nCapacity:\n5–10 liters\nConstruction:\nPowder-coated steel\nAirtight gasket\nRemoval:\nTool-free\nControl Electronics\nMain Controller\nIndustrial microcontroller\nFunctions:\nTemperature control\nMotor control\nSafety monitoring\nCycle automation\nSensor Suite\nTemperature Sensors\nChamber wall\nCore material\nInduction system\nGas Sensors\nOxygen\nCarbon monoxide\nVOC monitoring\nWeight Sensors\nWaste input\nBiochar output\nLid Sensors\nOpen/closed status\nUser Interface\nTouch Panel\nDisplays:\nChamber status\nFill percentage\nProcessing phase\nBiochar level\nIndicators:\nReady\nProcessing\nCooling\nService required\nSafety Systems\nFire Protection\nFeatures:\nOvertemperature shutdown\nAutomatic inert gas flooding\nThermal fuses\nGas Protection\nMonitors:\nCO\nVOC levels\nAutomatic shutdown if limits exceeded.\nMechanical Protection\nMotor stall detection\nJam detection\nLid interlock\nDrawer interlock\nPerformance Targets\nParameter\nTarget\nWaste Capacity\n30 L\nProcessing Temperature\n300–500°C\nOxygen Level\n<1%\nCycle Duration\n2–6 hrs\nBiochar Yield\n15–30%\nEnergy Consumption\n1–3 kWh per cycle\nNoise Level\n<40 dB\nEnd Product\nOutput Material:\nSterile Biochar\nApplications:\nSoil amendment\nCarbon sequestration\nWater filtration media\nCompost enhancement\nGarden use\nFuture Mk II Enhancements\nAI waste recognition\nMoisture balancing\nAutomatic biochar pelletization\nSolar-powered operation\nSmartphone monitoring\nCommunity-scale networking\nHeat recovery system for home water heating\nThe biggest engineering challenge isn't the tumbling or induction heating—it's making the pyrolysis stage safe indoors. The gas treatment, oxygen control, and thermal containment systems would be the most expensive parts of a real-world commercial version.",
+  "instructionSteps": [
+    {
+      "id": "fabricate",
+      "subSteps": [
+        {
+          "id": "fabricate_1",
+          "title": "Print high-temperature structural mounts in Nylon and PC",
+          "partIds": [
+            "motor_mount_drum",
+            "induction_coil_stator",
+            "induction_coil_stator_2"
+          ]
+        },
+        {
+          "id": "fabricate_2",
+          "title": "Print control and sensor mounts in PETG and ABS",
+          "partIds": [
+            "controller_mount",
+            "ui_bezel",
+            "drum_motor_driver_mount",
+            "thermocouple_chamber_mount",
+            "oxygen_sensor_mount",
+            "vacuum_pump_mount",
+            "load_cell_input_mount",
+            "gas_sensor_co_mount",
+            "solenoid_latch_mount"
+          ]
+        },
+        {
+          "id": "fabricate_3",
+          "title": "Install heat-set inserts into sensor and controller mounts",
+          "partIds": [
+            "thermocouple_chamber_mount",
+            "controller_mount",
+            "drum_motor_driver_mount"
+          ]
+        },
+        {
+          "id": "fabricate_4",
+          "title": "Apply ceramic fiber insulation to the stainless drum exterior",
+          "partIds": [
+            "thermal_insulation_layer"
+          ]
+        },
+        {
+          "id": "fabricate_5",
+          "title": "Install Viton gaskets and prepare mechanical seals",
+          "partIds": [
+            "viton_gasket_v2",
+            "fermentation_vessel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "subSteps": [
+        {
+          "id": "wire_1",
+          "title": "Establish high-current DC bus for induction modules",
+          "partIds": [
+            "induction_power_supply",
+            "high_current_bus_bar",
+            "induction_heater_module",
+            "induction_heater_module_2"
+          ]
+        },
+        {
+          "id": "wire_2",
+          "title": "Wire main power distribution for 3.3V, 5V, 12V, and 24V rails",
+          "partIds": [
+            "power_supply_main",
+            "main_controller",
+            "drum_motor_driver",
+            "ui_display",
+            "vacuum_pump"
+          ]
+        },
+        {
+          "id": "wire_3",
+          "title": "Solder logic level shifter for induction module control",
+          "partIds": [
+            "main_controller",
+            "logic_shifter_induction",
+            "induction_heater_module"
+          ]
+        },
+        {
+          "id": "wire_4",
+          "title": "Crimp and shield high-temperature thermocouple cabling",
+          "partIds": [
+            "shielded_stp_cable",
+            "thermocouple_chamber",
+            "main_controller"
+          ]
+        },
+        {
+          "id": "wire_5",
+          "title": "Connect motor phases and Hall effect sensors",
+          "partIds": [
+            "drum_motor",
+            "drum_motor_driver"
+          ]
+        },
+        {
+          "id": "wire_6",
+          "title": "Wire pump relays and sonic amplifier circuits",
+          "partIds": [
+            "dosing_relay",
+            "relay_pre_sat",
+            "relay_quench",
+            "relay_phosphorus",
+            "relay_catalyst",
+            "audio_amplifier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bringup",
+      "subSteps": [
+        {
+          "id": "bringup_1",
+          "title": "Verify controller power-up and serial communication",
+          "partIds": [
+            "main_controller",
+            "ui_display"
+          ]
+        },
+        {
+          "id": "bringup_2",
+          "title": "Calibrate load cell and gas sensors",
+          "partIds": [
+            "load_cell_input",
+            "gas_sensor_co",
+            "oxygen_sensor"
+          ]
+        },
+        {
+          "id": "bringup_3",
+          "title": "Test drum motor rotation and PID speed control",
+          "partIds": [
+            "drum_motor",
+            "drum_motor_driver",
+            "main_controller"
+          ]
+        },
+        {
+          "id": "bringup_4",
+          "title": "Dry-fire induction modules and monitor resonance",
+          "partIds": [
+            "induction_heater_module",
+            "induction_heater_module_2",
+            "logic_shifter_induction"
+          ]
+        },
+        {
+          "id": "bringup_5",
+          "title": "Validate ultrasonic synthesis relay and safety interlocks",
+          "partIds": [
+            "ssr_ultrasonic",
+            "ultrasonic_synthesizer",
+            "lid_lock_solenoid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assemble",
+      "subSteps": [
+        {
+          "id": "assemble_1",
+          "title": "Mount drum bearings and motor to primary frame",
+          "partIds": [
+            "high_temp_bearing_front",
+            "high_temp_bearing_rear",
+            "motor_mount_drum",
+            "drum_motor"
+          ]
+        },
+        {
+          "id": "assemble_2",
+          "title": "Secure induction coils and thermal shielding",
+          "partIds": [
+            "induction_coil_stator",
+            "induction_coil_stator_2",
+            "thermal_insulation_layer"
+          ]
+        },
+        {
+          "id": "assemble_3",
+          "title": "Install gas treatment and vacuum subsystems",
+          "partIds": [
+            "cyclone_separator",
+            "vacuum_pump",
+            "nano_filter_module"
+          ]
+        },
+        {
+          "id": "assemble_4",
+          "title": "Integrate fermentation core and elixir vault",
+          "partIds": [
+            "fermentation_vessel",
+            "oak_aging_barrel",
+            "sonic_transducer"
+          ]
+        },
+        {
+          "id": "assemble_5",
+          "title": "Fix control electronics and display to external enclosure",
+          "partIds": [
+            "controller_mount",
+            "ui_bezel",
+            "main_controller",
+            "ui_display"
+          ]
+        },
+        {
+          "id": "assemble_6",
+          "title": "Final plumbing for phosphorus and catalyst dosing",
+          "partIds": [
+            "phosphorus_pump",
+            "magnesium_catalyst_pump",
+            "phosphorus_reservoir"
+          ]
+        }
+      ]
+    }
+  ],
+  "projectDescription": "Automates residential waste transformation using dual-zone induction pyrolysis in a rotating stainless steel drum. An industrial MCU manages oxygen-free carbonization through vacuum purging, multi-stage gas filtration, and nutrient quenching to produce sterile, high-quality biochar.",
+  "instructionPreamble": {
+    "tools": [
+      "3D printer (PETG, ABS, Nylon, PC capable)",
+      "Soldering iron and lead-free solder",
+      "Wire strippers and crimping tool",
+      "Multimeter",
+      "M3/M4/M5 Hex key set",
+      "Heat gun for shrink tubing",
+      "Soldering station for heat-set inserts",
+      "High-temperature epoxy adhesive",
+      "PTFE tube cutter"
+    ],
+    "assumptions": [
+      "Access to a 2020 aluminum extrusion frame for T-nut mounting",
+      "Familiarity with high-current DC wiring and AC mains safety",
+      "Microcontroller development environment configured",
+      "Basic understanding of induction heating safety protocols"
+    ]
+  },
+  "electricalConnections": [
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "main_controller",
+      "current": "500mA",
+      "voltage": "3.3V"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "drum_motor_driver",
+      "current": "5A",
+      "voltage": "24V"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "ui_display",
+      "current": "1A",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "vacuum_pump",
+      "current": "2A",
+      "voltage": "12V"
+    },
+    {
+      "type": "data",
+      "label": "Motor Speed",
+      "source": "main_controller",
+      "target": "drum_motor_driver",
+      "protocol": "pwm",
+      "sourcePin": "GPIO2",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "power",
+      "label": "3-Phase Drive",
+      "source": "drum_motor_driver",
+      "target": "drum_motor",
+      "current": "5A",
+      "voltage": "24V"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "oxygen_sensor",
+      "protocol": "uart",
+      "sourcePin": "TX",
+      "targetPin": "RX"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "ui_display",
+      "protocol": "uart",
+      "sourcePin": "RX",
+      "targetPin": "TX"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "load_cell_input",
+      "protocol": "gpio",
+      "sourcePin": "ADC1",
+      "targetPin": "DT"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "gas_sensor_co",
+      "protocol": "analog",
+      "sourcePin": "ADC1",
+      "targetPin": "AO"
+    },
+    {
+      "type": "power",
+      "label": "Solenoid Trigger",
+      "source": "main_controller",
+      "target": "lid_lock_solenoid",
+      "current": "1A",
+      "voltage": "12V"
+    },
+    {
+      "type": "power",
+      "label": "Induction Coil Loop",
+      "source": "induction_heater_module",
+      "target": "induction_heater_module",
+      "current": "20A",
+      "voltage": "48V"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "shielded_stp_cable",
+      "voltage": "3.3V",
+      "sourcePin": "I2C_SCL",
+      "targetPin": "S_POS"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "shielded_stp_cable",
+      "voltage": "3.3V",
+      "sourcePin": "I2C_SDA",
+      "targetPin": "S_NEG"
+    },
+    {
+      "type": "data",
+      "source": "shielded_stp_cable",
+      "target": "thermocouple_chamber",
+      "sourcePin": "S_POS",
+      "targetPin": "SCK"
+    },
+    {
+      "type": "data",
+      "source": "shielded_stp_cable",
+      "target": "thermocouple_chamber",
+      "sourcePin": "S_NEG",
+      "targetPin": "SO"
+    },
+    {
+      "type": "power",
+      "source": "shielded_stp_cable",
+      "target": "main_controller",
+      "sourcePin": "SHIELD",
+      "targetPin": "GND"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "audio_amplifier",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "dosing_relay",
+      "voltage": "5V"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "audio_amplifier",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO3",
+      "targetPin": "L_IN"
+    },
+    {
+      "type": "power",
+      "source": "audio_amplifier",
+      "target": "sonic_transducer",
+      "sourcePin": "L+",
+      "targetPin": "L+"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "dosing_relay",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO4",
+      "targetPin": "IN"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "dosing_relay",
+      "voltage": "12V",
+      "sourcePin": "+V",
+      "targetPin": "COM"
+    },
+    {
+      "type": "power",
+      "source": "dosing_relay",
+      "target": "elixir_dosing_pump",
+      "voltage": "12V",
+      "sourcePin": "NO",
+      "targetPin": "V+"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "ph_sensor_juice",
+      "voltage": "3.3V",
+      "sourcePin": "ADC2",
+      "targetPin": "AOUT"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "relay_pre_sat",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO5",
+      "targetPin": "IN"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "relay_quench",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO6",
+      "targetPin": "IN"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_pre_sat",
+      "voltage": "12V",
+      "sourcePin": "+V",
+      "targetPin": "COM"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_quench",
+      "voltage": "12V",
+      "sourcePin": "+V",
+      "targetPin": "COM"
+    },
+    {
+      "type": "power",
+      "source": "relay_pre_sat",
+      "target": "pre_saturation_pump",
+      "voltage": "12V",
+      "sourcePin": "NO",
+      "targetPin": "V+"
+    },
+    {
+      "type": "power",
+      "source": "relay_quench",
+      "target": "quenching_pump",
+      "voltage": "12V",
+      "sourcePin": "NO",
+      "targetPin": "V+"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_pre_sat",
+      "voltage": "5V",
+      "sourcePin": "+V",
+      "targetPin": "VCC"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_quench",
+      "voltage": "5V",
+      "sourcePin": "+V",
+      "targetPin": "VCC"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "relay_phosphorus",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO7",
+      "targetPin": "IN"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_phosphorus",
+      "voltage": "5V",
+      "sourcePin": "+V",
+      "targetPin": "VCC"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_phosphorus",
+      "voltage": "12V",
+      "sourcePin": "+V",
+      "targetPin": "COM"
+    },
+    {
+      "type": "power",
+      "source": "relay_phosphorus",
+      "target": "phosphorus_pump",
+      "voltage": "12V",
+      "sourcePin": "NO",
+      "targetPin": "V+"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "phosphorus_pump",
+      "voltage": "GND",
+      "sourcePin": "-V",
+      "targetPin": "V-"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "ssr_ultrasonic",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO8",
+      "targetPin": "IN+"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "ssr_ultrasonic",
+      "voltage": "110VAC",
+      "sourcePin": "AC_L",
+      "targetPin": "L1"
+    },
+    {
+      "type": "power",
+      "source": "ssr_ultrasonic",
+      "target": "ultrasonic_synthesizer",
+      "voltage": "110VAC",
+      "sourcePin": "T1",
+      "targetPin": "L"
+    },
+    {
+      "type": "data",
+      "source": "main_controller",
+      "target": "relay_catalyst",
+      "voltage": "3.3V",
+      "sourcePin": "GPIO9",
+      "targetPin": "IN"
+    },
+    {
+      "type": "power",
+      "source": "power_supply_main",
+      "target": "relay_catalyst",
+      "voltage": "12V",
+      "sourcePin": "+V",
+      "targetPin": "COM"
+    },
+    {
+      "type": "power",
+      "source": "relay_catalyst",
+      "target": "magnesium_catalyst_pump",
+      "voltage": "12V",
+      "sourcePin": "NO",
+      "targetPin": "V+"
+    },
+    {
+      "source": "power_supply_main",
+      "target": "induction_heater_module_2",
+      "type": "power",
+      "voltage": "48VExtraPinsUsedOnExistingNodes_1_Current_30A_Peak_60A_Total_100A_Continuous_Rating_Required_Across_Bus_Bar_Not_Included_In_Basic_List"
+    },
+    {
+      "source": "main_controller",
+      "target": "induction_heater_module_2",
+      "type": "data",
+      "sourcePin": "GPIO10",
+      "targetPin": "PWM",
+      "voltage": "3.3V"
+    },
+    {
+      "source": "power_supply_main",
+      "target": "induction_heater_module_2",
+      "type": "power",
+      "sourcePin": "+V",
+      "targetPin": "V+",
+      "voltage": "48V"
+    },
+    {
+      "source": "power_supply_main",
+      "target": "induction_heater_module_2",
+      "type": "power",
+      "sourcePin": "-V",
+      "targetPin": "V-",
+      "voltage": "GND"
+    },
+    {
+      "source": "induction_power_supply",
+      "target": "high_current_bus_bar",
+      "type": "power",
+      "sourcePin": "V-",
+      "targetPin": "NEG_STUD",
+      "voltage": "GND"
+    },
+    {
+      "source": "induction_power_supply",
+      "target": "high_current_bus_bar",
+      "type": "power",
+      "sourcePin": "V+",
+      "targetPin": "POS_STUD",
+      "voltage": "48V"
+    },
+    {
+      "source": "high_current_bus_bar",
+      "target": "induction_heater_module",
+      "type": "power",
+      "sourcePin": "NEG_STUD",
+      "targetPin": "V-",
+      "voltage": "GND"
+    },
+    {
+      "source": "high_current_bus_bar",
+      "target": "induction_heater_module",
+      "type": "power",
+      "sourcePin": "POS_STUD",
+      "targetPin": "V+",
+      "voltage": "48V"
+    },
+    {
+      "source": "main_controller",
+      "target": "logic_shifter_induction",
+      "type": "power",
+      "sourcePin": "3V3",
+      "targetPin": "LV",
+      "voltage": "3.3V"
+    },
+    {
+      "source": "power_supply_main",
+      "target": "logic_shifter_induction",
+      "type": "power",
+      "sourcePin": "+V",
+      "targetPin": "HV",
+      "voltage": "5V"
+    },
+    {
+      "source": "main_controller",
+      "target": "logic_shifter_induction",
+      "type": "data",
+      "sourcePin": "GPIO1",
+      "targetPin": "LV1",
+      "voltage": "3.3V"
+    },
+    {
+      "source": "logic_shifter_induction",
+      "target": "induction_heater_module",
+      "type": "data",
+      "sourcePin": "HV1",
+      "targetPin": "IN",
+      "voltage": "5V"
+    }
+  ],
+  "mechanicalConnections": [
+    {
+      "label": "Threaded heat-set inserts",
+      "source": "thermocouple_chamber_mount",
+      "target": "thermal_insulation_layer"
+    },
+    {
+      "label": "mount",
+      "source": "controller_mount",
+      "target": "main_controller"
+    },
+    {
+      "label": "mount",
+      "source": "ui_bezel",
+      "target": "ui_display"
+    },
+    {
+      "label": "mount",
+      "source": "motor_mount_drum",
+      "target": "drum_motor"
+    },
+    {
+      "label": "mount",
+      "source": "induction_coil_stator",
+      "target": "induction_heater_module"
+    },
+    {
+      "label": "mount",
+      "source": "solenoid_latch_mount",
+      "target": "lid_lock_solenoid"
+    },
+    {
+      "label": "mount",
+      "source": "drum_motor_driver_mount",
+      "target": "drum_motor_driver"
+    },
+    {
+      "label": "mount",
+      "source": "thermocouple_chamber_mount",
+      "target": "thermocouple_chamber"
+    },
+    {
+      "label": "mount",
+      "source": "oxygen_sensor_mount",
+      "target": "oxygen_sensor"
+    },
+    {
+      "label": "mount",
+      "source": "vacuum_pump_mount",
+      "target": "vacuum_pump"
+    },
+    {
+      "label": "mount",
+      "source": "load_cell_input_mount",
+      "target": "load_cell_input"
+    },
+    {
+      "label": "mount",
+      "source": "gas_sensor_co_mount",
+      "target": "gas_sensor_co"
+    },
+    {
+      "label": "Epoxy adhesive",
+      "source": "sonic_transducer",
+      "target": "fermentation_vessel"
+    },
+    {
+      "label": "Rubber bung insertion",
+      "source": "ph_sensor_juice",
+      "target": "fermentation_vessel"
+    },
+    {
+      "label": "1/4 inch PTFE tubing",
+      "source": "nano_filter_module",
+      "target": "phosphorus_reservoir"
+    },
+    {
+      "label": "DIN rail clip",
+      "source": "ssr_ultrasonic",
+      "target": "controller_mount"
+    },
+    {
+      "source": "induction_heater_module_2",
+      "target": "induction_coil_stator_2",
+      "label": "mount"
+    },
+    {
+      "source": "induction_power_supply",
+      "target": "t_nuts_2020",
+      "label": "M5 Bolts"
+    },
+    {
+      "source": "high_current_bus_bar",
+      "target": "controller_mount",
+      "label": "M4 Screw"
+    }
+  ],
+  "projectId": "05cc7d58-bbab-44bc-b55f-451af6eca23d"
+}
